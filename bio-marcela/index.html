@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dra. Marcela Oliveira</title>
-<meta name="description" content="Terapeuta ocupacional, doutora em Saúde da Criança e do Adolescente e criadora do CAISA. Conheça os produtos da Dra. Marcela Oliveira.">
+<meta name="description" content="Terapeuta ocupacional, doutora em Saúde da Criança e do Adolescente e fundadora do CAISA. Conheça os produtos e experiências da Dra. Marcela Oliveira.">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Pinyon+Script&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  /* Bio da Marcela, no mesmo formato da bio da Raquel (raquelpetrone.com.br).
-     Cores tiradas das artes da CAISA: verde-escuro #25331d · verde #4e604a · dourado #a89a6a · papel #f8f8f6 */
+  /* Bio da Marcela, no formato da bio da Raquel (raquelpetrone.com.br).
+     Cores da CAISA: verde-escuro #25331d · verde #4e604a · dourado #a89a6a · papel #f8f8f6 */
   :root{
-    --verde-escuro:#25331d;--verde:#4e604a;--dourado:#a89a6a;--dourado-claro:#d9c9a0;
-    --papel:#f8f8f6;--areia:#d7d2c8;--tinta:#1d2618;--texto:#33402c;
+    --verde-escuro:#25331d;--verde:#4e604a;--dourado:#9a8a58;--dourado-claro:#d9c9a0;
+    --papel:#f8f7f3;--areia:#e9e5dc;--tinta:#1d2618;--texto:#3a4633;--claro:#f6f3ea;
     --serifa:"Playfair Display",Georgia,serif;--script:"Pinyon Script",cursive;--sans:"Lato","Helvetica Neue",Arial,sans-serif;
     --grao:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .15 0 0 0 0 .2 0 0 0 0 .11 2.2 0 0 0 -1.05'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.2'/%3E%3C/svg%3E");
   }
@@ -23,123 +23,164 @@
   body{background:var(--papel) var(--grao) 0 0/240px 240px;color:var(--tinta);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
   img{display:block;max-width:100%}
   a{color:inherit}
+  a:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+  .rotulo{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--dourado)}
 
   /* ===== Topo ===== */
-  .barra{max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(18px,2.4vw,30px) clamp(16px,4vw,64px)}
+  .barra{position:relative;z-index:5;max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.2vw,28px) clamp(16px,4vw,64px)}
   .logo{display:inline-flex;align-items:baseline;text-decoration:none;color:var(--verde-escuro);line-height:1}
-  .logo__c{font-family:var(--script);font-size:clamp(46px,4.4vw,60px);margin-right:-.08em}
-  .logo__resto{font-family:var(--serifa);font-size:clamp(26px,2.4vw,34px);letter-spacing:.06em}
-  .barra__link{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--verde-escuro);border-bottom:1px solid rgba(37,51,29,.4);padding-bottom:3px}
+  .logo__c{font-family:var(--script);font-size:clamp(44px,4.2vw,58px);margin-right:-.08em}
+  .logo__resto{font-family:var(--serifa);font-size:clamp(24px,2.3vw,32px);letter-spacing:.06em}
+  .menu{display:flex;gap:clamp(16px,2.4vw,34px)}
+  .menu a{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;color:var(--verde-escuro);padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .2s}
+  .menu a:hover{border-color:rgba(37,51,29,.45)}
 
-  /* ===== Apresentação + carta ===== */
-  .apresenta{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1320px;margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,64px) clamp(56px,6vw,90px)}
-  .apresenta__foto{position:relative;grid-row:1 / span 2;min-height:clamp(420px,46vw,680px);
+  /* ===== Dobra 1: capa ===== */
+  .capa{max-width:1320px;margin:0 auto;padding:clamp(8px,2vw,24px) clamp(16px,4vw,64px) clamp(56px,7vw,100px);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,5vw,80px);align-items:center}
+  .capa__texto{padding-top:clamp(0px,2vw,30px)}
+  .capa__titulo{margin:18px 0 0;font-family:var(--serifa);font-weight:400;font-size:clamp(44px,5.8vw,88px);line-height:1;letter-spacing:-.025em;color:var(--verde-escuro)}
+  .capa__titulo em{font-style:italic;color:var(--verde)}
+  .capa__assina{display:inline-block;margin-top:14px;font-family:var(--script);font-size:clamp(40px,4.4vw,64px);line-height:1;color:var(--verde-escuro);padding:0 .25em;transform:rotate(-3deg);background:linear-gradient(transparent 55%,rgba(217,201,160,.7) 55%,rgba(217,201,160,.7) 88%,transparent 88%)}
+  .capa__credito{margin-top:22px;max-width:31em;font-size:clamp(15px,1.2vw,17px);line-height:1.6;color:var(--texto)}
+  .capa__acoes{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+  .capa__link{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;color:var(--verde-escuro);border-bottom:1px solid rgba(37,51,29,.4);padding-bottom:4px}
+  .capa__foto{position:relative;justify-self:center;width:min(100%,500px)}
+  .capa__arco{position:relative;aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:#dedcd6;box-shadow:0 40px 60px -40px rgba(29,38,24,.55)}
+  .capa__arco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .capa__foto::before{content:"";position:absolute;inset:-16px 16px 16px -16px;border:1px solid var(--dourado);border-radius:999px 999px 18px 18px;z-index:-1}
+  .selo-giro{position:absolute;left:-46px;bottom:52px;width:132px;height:132px;border-radius:50%;background:var(--verde-escuro);color:var(--dourado-claro);display:grid;place-items:center;box-shadow:0 18px 30px -16px rgba(20,28,15,.7)}
+  .selo-giro svg{position:absolute;inset:0;width:100%;height:100%;animation:gira 26s linear infinite}
+  .selo-giro b{font-family:var(--script);font-weight:400;font-size:58px;line-height:1;margin-top:8px}
+  @keyframes gira{to{transform:rotate(360deg)}}
+
+  /* ===== Dobra 2: apresentação + carta ===== */
+  .apresenta{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);max-width:1320px;margin:0 auto;padding:clamp(20px,3vw,40px) clamp(16px,4vw,64px) clamp(70px,8vw,110px)}
+  .apresenta__foto{position:relative;grid-row:1 / span 2;min-height:clamp(440px,48vw,700px);
     -webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;
     mask-image:linear-gradient(90deg,#000 70%,transparent 100%),linear-gradient(0deg,transparent 0,#000 14%);mask-composite:intersect}
-  .apresenta__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .apresenta__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
   .apresenta__texto{padding:clamp(8px,2vw,30px) 0 clamp(24px,3vw,40px) clamp(24px,4vw,64px)}
-  .apresenta__titulo{font-family:var(--serifa);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,44px);line-height:1.1;letter-spacing:-.005em;color:var(--verde-escuro);margin-bottom:22px;max-width:16em}
-  .apresenta__prazer{font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--dourado);margin-bottom:12px}
-  .apresenta__texto p:not(.apresenta__prazer){font-family:var(--serifa);font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:var(--texto);margin-bottom:14px;max-width:34em}
+  .apresenta__titulo{font-family:var(--serifa);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,42px);line-height:1.1;color:var(--verde-escuro);margin:12px 0 22px;max-width:16em}
+  .apresenta__texto p:not(.rotulo){font-family:var(--serifa);font-size:clamp(16px,1.25vw,18px);line-height:1.65;color:var(--texto);margin-bottom:14px;max-width:34em}
   .apresenta__texto b{font-weight:500;color:var(--verde-escuro)}
-
   .carta-wrap{position:relative;grid-column:2;margin:12px 0 0 calc(-1 * clamp(40px,8vw,140px));max-width:620px;z-index:1}
   .carta{position:relative;padding:clamp(56px,6vw,80px) clamp(32px,5vw,72px) clamp(48px,5vw,70px);
     background:#efece4 var(--grao) 0 0/220px 220px;box-shadow:0 30px 50px -36px rgba(29,38,24,.6);
     clip-path:polygon(0 2%,6% 0,13% 1.6%,21% .4%,29% 1.8%,37% .2%,46% 1.4%,55% 0,63% 1.7%,72% .5%,80% 1.9%,88% .3%,95% 1.5%,100% .6%,99.2% 9%,100% 18%,99% 27%,99.8% 36%,99.1% 45%,100% 54%,99.3% 63%,99.9% 72%,99% 81%,99.7% 90%,99.2% 100%,92% 98.4%,84% 99.8%,76% 98.2%,67% 99.6%,58% 98.6%,49% 100%,40% 98.3%,31% 99.7%,22% 98.5%,13% 99.9%,5% 98.6%,0 99.5%,.7% 90%,0 81%,.9% 72%,.2% 63%,1% 54%,.3% 45%,.8% 36%,0 27%,.9% 18%,.3% 9%)}
   .carta p{font-family:var(--serifa);font-size:clamp(15px,1.15vw,17px);line-height:1.6;color:var(--texto);margin-bottom:12px}
   .carta__forte{color:var(--verde-escuro)!important}
-  .carta__fim{font-style:italic;margin-top:18px}
+  .carta__fim{font-family:var(--script)!important;font-size:34px!important;line-height:1!important;color:var(--verde-escuro)!important;margin-top:18px}
   .selo{position:absolute;z-index:2;left:clamp(-26px,-2vw,-14px);top:clamp(-34px,-2.6vw,-22px);width:clamp(84px,8vw,112px);aspect-ratio:1;border-radius:46% 54% 51% 49% / 52% 47% 53% 48%;
     background:radial-gradient(circle at 34% 30%,#6f8467 0%,#4e604a 38%,#2f3d27 78%,#25331d 100%);
-    box-shadow:inset 0 3px 6px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.35),0 12px 22px -10px rgba(20,28,15,.7);
-    display:grid;place-items:center;transform:rotate(-8deg)}
-  .selo::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1.5px solid rgba(217,201,160,.55);box-shadow:inset 0 2px 3px rgba(0,0,0,.25)}
-  .selo span{font-family:var(--script);font-size:clamp(46px,4.4vw,62px);line-height:1;color:var(--dourado-claro);text-shadow:0 1px 0 rgba(0,0,0,.35);margin-top:.1em}
+    box-shadow:inset 0 3px 6px rgba(255,255,255,.22),inset 0 -6px 10px rgba(0,0,0,.35),0 12px 22px -10px rgba(20,28,15,.7);display:grid;place-items:center;transform:rotate(-8deg)}
+  .selo::before{content:"";position:absolute;inset:13%;border-radius:50%;border:1.5px solid rgba(217,201,160,.55)}
+  .selo span{font-family:var(--script);font-size:clamp(46px,4.4vw,62px);line-height:1;color:var(--dourado-claro);margin-top:.1em}
+
+  /* ===== Dobra 3: CAISA DAY em destaque ===== */
+  .day{position:relative;background:var(--verde-escuro) var(--grao) 0 0/240px 240px;color:var(--claro);overflow:hidden}
+  .day__in{max-width:1320px;margin:0 auto;padding:clamp(70px,9vw,130px) clamp(16px,4vw,64px);display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,6vw,90px);align-items:center}
+  .day .rotulo{color:var(--dourado-claro)}
+  .day__titulo{margin-top:14px;font-family:var(--serifa);font-weight:400;font-size:clamp(54px,7.4vw,112px);line-height:.92;letter-spacing:-.03em}
+  .day__titulo em{font-style:italic;color:var(--dourado-claro)}
+  .day__eixos{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:rgba(246,243,234,.75)}
+  .day__texto{margin-top:22px;max-width:30em;font-family:var(--serifa);font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:rgba(246,243,234,.88)}
+  .day__citacao{margin-top:26px;padding-left:18px;border-left:1px solid rgba(217,201,160,.5);max-width:30em}
+  .day__citacao p{font-family:var(--serifa);font-style:italic;font-size:17px;line-height:1.55;color:var(--claro)}
+  .day__citacao small{display:block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dourado-claro)}
+  .day__acao{margin-top:34px}
+  .colagem{position:relative;aspect-ratio:1/1.02}
+  .colagem figure{position:absolute;margin:0;background:#fff;padding:10px 10px 12px;box-shadow:0 30px 50px -30px rgba(0,0,0,.7)}
+  .colagem img{width:100%;height:100%;object-fit:cover}
+  .colagem figure:nth-child(1){left:0;top:4%;width:78%;height:56%;transform:rotate(-2.5deg)}
+  .colagem figure:nth-child(2){right:0;top:38%;width:50%;height:36%;transform:rotate(3deg)}
+  .colagem figure:nth-child(3){left:8%;bottom:0;width:48%;height:34%;transform:rotate(-1deg)}
+  .colagem figcaption{position:absolute;right:-6px;bottom:-34px;font-family:var(--script);font-size:34px;color:var(--dourado-claro);transform:rotate(-4deg)}
 
   /* ===== Produtos ===== */
-  .produtos{max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,96px) 16px 48px}
-  .topo{text-align:center;max-width:720px;margin:0 auto clamp(40px,5vw,60px)}
-  .topo__nome{display:inline-block;background:var(--verde-escuro);color:var(--dourado-claro);font-size:14px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;padding:9px 16px 8px 20px;margin-bottom:10px}
-  .topo__titulo{font-family:var(--serifa);font-weight:400;font-size:clamp(40px,5.4vw,66px);line-height:1.05;letter-spacing:-.02em;color:var(--verde-escuro)}
-  .topo__titulo em{font-style:italic;padding:0 .12em;background:linear-gradient(transparent 60%,rgba(217,201,160,.75) 60%,rgba(217,201,160,.75) 90%,transparent 90%)}
-  .topo__sub{margin:12px auto 0;max-width:30em;font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--texto)}
+  .produtos{max-width:1240px;margin:0 auto;padding:clamp(70px,9vw,120px) 16px 48px}
+  .topo{text-align:center;max-width:720px;margin:0 auto clamp(40px,5vw,64px)}
+  .topo__titulo{margin-top:14px;font-family:var(--serifa);font-weight:400;font-size:clamp(40px,5.4vw,66px);line-height:1.05;letter-spacing:-.02em;color:var(--verde-escuro)}
+  .topo__titulo em{font-style:italic;padding:0 .12em;background:linear-gradient(transparent 60%,rgba(217,201,160,.7) 60%,rgba(217,201,160,.7) 90%,transparent 90%)}
+  .topo__sub{margin:14px auto 0;max-width:30em;font-size:clamp(16px,1.5vw,18px);line-height:1.5;color:var(--texto)}
 
-  .cartoes{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,36px);max-width:760px;margin:0 auto}
-  .cartao{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 38%;align-items:stretch;border-radius:20px;overflow:hidden;background:#fdfcf9;color:var(--verde-escuro);
-    box-shadow:0 26px 46px -36px rgba(29,38,24,.7),inset 0 0 0 1px rgba(37,51,29,.08);
+  .cartoes{display:grid;gap:clamp(22px,3vw,36px);max-width:960px;margin:0 auto}
+  .cartao{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);border-radius:22px;overflow:hidden;background:#fdfcf9;color:var(--verde-escuro);
+    box-shadow:0 30px 50px -40px rgba(29,38,24,.7),inset 0 0 0 1px rgba(37,51,29,.08);
     opacity:0;transform:translateY(24px);animation:entra .8s cubic-bezier(.2,.7,.2,1) forwards}
-  .cartao:nth-child(2){animation-delay:.12s}.cartao:nth-child(3){animation-delay:.24s}.cartao:nth-child(4){animation-delay:.36s}
+  .cartao:nth-child(2){animation-delay:.1s}.cartao:nth-child(3){animation-delay:.2s}.cartao:nth-child(4){animation-delay:.3s}
+  .cartao:nth-child(even){grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+  .cartao:nth-child(even) .cartao__foto{order:2}
   @keyframes entra{to{opacity:1;transform:none}}
-  @media (prefers-reduced-motion:reduce){.cartao{opacity:1;transform:none;animation:none}}
-  .cartao__corpo{padding:clamp(26px,3.6vw,42px) clamp(22px,3.4vw,40px)}
-  .cartao__tag{font-size:11px;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--dourado);margin-bottom:10px}
-  .cartao__nome{font-family:var(--serifa);font-weight:400;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.01em;margin-bottom:12px}
-  .cartao__nome em{font-style:italic;color:var(--dourado)}
-  .cartao__para{font-size:15px;font-weight:700;line-height:1.4;margin-bottom:12px}
-  .cartao ul{list-style:none;display:grid;gap:7px;margin-bottom:22px}
-  .cartao li{font-size:14.5px;line-height:1.4;padding-left:16px;position:relative}
-  .cartao li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--dourado)}
-  .cartao li b{font-weight:700}
-  .cartao__arte{position:relative;overflow:hidden}
-  .cartao__arte img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .cartao__arte--quadrada{background:#efefed}
-  .cartao__arte--quadrada img{object-fit:contain}
-  .cartao--escuro{background:var(--verde-escuro);color:#f3f1ea}
-  .cartao--medio{background:var(--verde);color:#f3f1ea}
-  .cartao--escuro .cartao__tag,.cartao--medio .cartao__tag,.cartao--escuro .cartao__nome em,.cartao--medio .cartao__nome em{color:var(--dourado-claro)}
-  .cartao--escuro li::before,.cartao--medio li::before{background:var(--dourado-claro)}
+  .cartao__foto{position:relative;min-height:340px;overflow:hidden;background:#dedcd6}
+  .cartao__foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  .cartao:hover .cartao__foto img{transform:scale(1.04)}
+  .cartao__corpo{padding:clamp(28px,3.6vw,48px) clamp(24px,3.6vw,48px);display:flex;flex-direction:column;justify-content:center}
+  .cartao__nome{margin:10px 0 14px;font-family:var(--serifa);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.05;letter-spacing:-.015em}
+  .cartao__nome em{font-style:italic;color:var(--verde)}
+  .cartao__para{font-size:15.5px;font-weight:700;line-height:1.45;margin-bottom:14px}
+  .cartao ul{list-style:none;display:grid;gap:8px;margin-bottom:24px}
+  .cartao li{font-size:15px;line-height:1.45;padding-left:18px;position:relative;color:var(--texto)}
+  .cartao li::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:1px;background:var(--dourado)}
+  .cartao li b{font-weight:700;color:var(--verde-escuro)}
+  .cartao__corpo .botao{align-self:flex-start;margin-top:6px}
+  .cartao--verde{background:var(--verde);color:var(--claro)}
+  .cartao--verde .rotulo,.cartao--verde .cartao__nome em{color:var(--dourado-claro)}
+  .cartao--verde li{color:rgba(246,243,234,.88)}.cartao--verde li b{color:#fff}
+  .cartao--verde li::before{background:var(--dourado-claro)}
 
-  .botao{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;color:#f8f6ee;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.3;text-transform:uppercase;letter-spacing:.16em;text-align:center;padding:14px 26px;border-radius:3px;
+  .botao{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:#f8f6ee;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.3;text-transform:uppercase;letter-spacing:.16em;text-align:center;padding:15px 28px;border-radius:3px;
     border:1px solid rgba(232,222,190,.35);background:linear-gradient(135deg,#5d7256 0%,#3c4c33 38%,#25331d 62%,#4e604a 100%);
-    box-shadow:inset 0 1px 0 rgba(232,222,190,.35),inset 0 -1px 0 rgba(10,14,6,.4),0 16px 32px -16px rgba(10,14,6,.75);transition:transform .35s,box-shadow .35s,filter .35s}
+    box-shadow:inset 0 1px 0 rgba(232,222,190,.35),inset 0 -1px 0 rgba(10,14,6,.4),0 16px 32px -16px rgba(10,14,6,.75);transition:transform .35s,filter .35s}
   .botao::before{content:"";position:absolute;inset:3px;border:1px solid rgba(232,222,190,.25);border-radius:2px;pointer-events:none;z-index:-1}
   .botao::after{content:"";position:absolute;top:-20%;left:-75%;width:45%;height:140%;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.35) 50%,rgba(255,255,255,0) 100%);transform:skewX(-22deg);animation:brilho 3.6s ease-in-out infinite}
   @keyframes brilho{0%{left:-75%}38%{left:135%}100%{left:135%}}
   .botao:hover{transform:translateY(-3px);filter:brightness(1.1)}
-  .botao:hover::after{animation-duration:1.3s}
-  .cartao--escuro .botao,.cartao--medio .botao{color:var(--verde-escuro);border-color:rgba(255,255,255,.5);background:linear-gradient(135deg,#efe2bd 0%,#d9c9a0 40%,#b9a676 64%,#e3d4ab 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(60,50,20,.3),0 16px 32px -16px rgba(0,0,0,.6)}
-  .cartao--escuro .botao::before,.cartao--medio .botao::before{border-color:rgba(37,51,29,.25)}
-  @media (prefers-reduced-motion:reduce){.botao::after{animation:none;display:none}}
+  .botao--ouro{color:var(--verde-escuro);border-color:rgba(255,255,255,.5);background:linear-gradient(135deg,#efe2bd 0%,#d9c9a0 40%,#b9a676 64%,#e3d4ab 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(60,50,20,.3),0 16px 32px -16px rgba(0,0,0,.6)}
+  .botao--ouro::before{border-color:rgba(37,51,29,.25)}
 
   /* ===== Contato ===== */
-  .contato{max-width:792px;margin:0 auto;padding:clamp(8px,2vw,20px) 16px clamp(56px,6vw,80px)}
-  .contato__rot{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--dourado);text-align:center;margin-bottom:12px}
+  .contato{max-width:792px;margin:0 auto;padding:clamp(8px,2vw,20px) 16px clamp(64px,7vw,96px)}
+  .contato .rotulo{text-align:center;margin-bottom:12px}
   .linha{display:flex;align-items:center;gap:16px;padding:14px 6px;border-top:1px solid rgba(37,51,29,.14);text-decoration:none;color:var(--verde-escuro)}
   .linha:last-child{border-bottom:1px solid rgba(37,51,29,.14)}
   .linha__icone{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--verde-escuro);color:var(--dourado-claro);flex:none}
   .linha__icone svg{width:22px;height:22px}
-  .linha>span:not(.linha__icone){flex:1;display:flex;flex-direction:column;gap:2px}
+  .linha__txt{flex:1;display:flex;flex-direction:column;gap:2px}
   .linha b{font-family:var(--serifa);font-weight:400;font-size:19px}
-  .linha small{font-size:12px;color:var(--verde)}
+  .linha small{font-size:12.5px;color:var(--verde)}
   .linha>svg{width:16px;height:16px;color:var(--verde);transition:transform .2s;flex:none}
   .linha:hover>svg{transform:translateX(3px)}
 
   /* ===== Rodapé ===== */
-  .rodape{background:var(--verde-escuro) var(--grao) 0 0/240px 240px;color:var(--dourado-claro);padding:clamp(56px,7vw,90px) 16px 34px;text-align:center}
-  .rodape__frase{max-width:19em;margin:0 auto 28px;font-family:var(--serifa);font-weight:400;font-size:clamp(28px,4vw,50px);line-height:1.12;letter-spacing:-.015em;color:#f8f6ee}
+  .rodape{background:var(--verde-escuro) var(--grao) 0 0/240px 240px;color:var(--dourado-claro);padding:clamp(64px,8vw,100px) 16px 34px;text-align:center}
+  .rodape__frase{max-width:19em;margin:0 auto 28px;font-family:var(--serifa);font-weight:400;font-size:clamp(30px,4vw,52px);line-height:1.12;letter-spacing:-.015em;color:#f8f6ee}
   .rodape__frase em{color:var(--dourado-claro)}
-  .rodape__nome{font-family:var(--serifa);font-size:15px;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
-  .redes{display:flex;justify-content:center;gap:10px;margin-top:16px}
+  .rodape__assina{font-family:var(--script);font-size:46px;line-height:1;color:var(--dourado-claro)}
+  .redes{display:flex;justify-content:center;gap:10px;margin-top:20px}
   .redes a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--dourado-claro);color:var(--verde-escuro);transition:transform .2s}
   .redes a:hover{transform:translateY(-2px)}
   .redes svg{width:20px;height:20px}
-  .copy{margin-top:16px;font-size:12px;color:rgba(217,201,160,.75)}
+  .copy{margin-top:18px;font-size:12px;color:rgba(217,201,160,.75)}
 
-  a:focus-visible{outline:2px solid var(--dourado);outline-offset:3px}
+  @media (prefers-reduced-motion:reduce){.cartao{opacity:1;transform:none;animation:none}.botao::after,.selo-giro svg{animation:none}.botao::after{display:none}}
 
   /* ===== Celular ===== */
-  @media (max-width:760px){
+  @media (max-width:820px){
+    .menu a:not(:last-child){display:none}
+    .capa{grid-template-columns:1fr;padding-top:0}
+    .capa__foto{order:-1;width:min(82%,380px);margin:0 auto 6px}
+    .selo-giro{left:-26px;bottom:24px;width:96px;height:96px}.selo-giro b{font-size:42px}
+    .capa__titulo{font-size:clamp(40px,11vw,56px)}
     .apresenta{grid-template-columns:1fr;padding-top:8px}
-    .apresenta__foto{grid-row:auto;min-height:0;height:min(62vh,460px);
-      -webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%)}
+    .apresenta__foto{grid-row:auto;min-height:0;height:min(64vh,480px);-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%)}
     .apresenta__texto{padding:4px 4px 0}
     .carta-wrap{grid-column:auto;margin:34px 0 0}
     .carta{padding-top:64px}
     .selo{left:-6px}
-    .cartao{grid-template-columns:1fr}
-    .cartao__arte{order:-1;aspect-ratio:16/9}
-    .cartao__arte--quadrada img{object-fit:cover}
+    .day__in{grid-template-columns:1fr}
+    .colagem{max-width:520px;width:100%;margin:10px auto 30px}
+    .cartao,.cartao:nth-child(even){grid-template-columns:1fr}
+    .cartao__foto,.cartao:nth-child(even) .cartao__foto{order:-1;min-height:0;aspect-ratio:4/3.4}
   }
 </style>
 </head>
@@ -147,16 +188,40 @@
 
 <header class="barra">
   <a class="logo" href="#" aria-label="CAISA · Dra. Marcela Oliveira"><span class="logo__c">C</span><span class="logo__resto">AISA</span></a>
-  <a class="barra__link" href="#produtos">Produtos</a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#sobre">Sobre</a>
+    <a href="#caisa-day">CAISA Day</a>
+    <a href="#produtos">Produtos</a>
+  </nav>
 </header>
 
-<section class="apresenta">
-  <div class="apresenta__foto"><img src="img/marcela-retrato.webp" alt="Dra. Marcela Oliveira sorrindo" width="1100" height="1467" fetchpriority="high"></div>
+<section class="capa">
+  <div class="capa__texto">
+    <p class="rotulo">Terapeuta ocupacional · Integração Sensorial de Ayres</p>
+    <h1 class="capa__titulo">Aprenda a enxergar a criança <em>com olhar clínico</em> estruturado.</h1>
+    <span class="capa__assina">Marcela Oliveira</span>
+    <p class="capa__credito">Doutora em Saúde da Criança e do Adolescente pela UFPE, com certificação internacional em Integração Sensorial de Ayres pela USC/ASI. Fundadora do CAISA.</p>
+    <div class="capa__acoes">
+      <a class="botao" href="#produtos">Conhecer os produtos</a>
+      <a class="capa__link" href="#sobre">Quem sou eu</a>
+    </div>
+  </div>
+  <div class="capa__foto">
+    <div class="capa__arco"><img src="img/marcela-capa.webp" alt="Dra. Marcela Oliveira de blazer branco, braços cruzados" width="1100" height="1375" fetchpriority="high"></div>
+    <div class="selo-giro" aria-hidden="true">
+      <svg viewBox="0 0 132 132"><defs><path id="circ" d="M66 66 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text font-family="Lato, sans-serif" font-size="9.6" font-weight="700" letter-spacing="2.2" fill="currentColor"><textPath href="#circ">CLÍNICA • CARREIRA • ESSÊNCIA • </textPath></text></svg>
+      <b>C</b>
+    </div>
+  </div>
+</section>
+
+<section class="apresenta" id="sobre">
+  <div class="apresenta__foto"><img src="img/marcela-apresenta.webp" alt="Marcela sentada em uma poltrona clara, sorrindo" width="1000" height="1500" loading="lazy"></div>
   <div class="apresenta__texto">
-    <h1 class="apresenta__titulo">Terapeuta ocupacional e criadora do CAISA</h1>
-    <p class="apresenta__prazer">Prazer,</p>
-    <p>Eu sou a Marcela Oliveira, <b>doutora em Saúde da Criança e do Adolescente pela UFPE</b> e certificada internacionalmente pela University of Southern California.</p>
-    <p>Há <b>mais de 10 anos</b> aplico e aprimoro abordagens terapêuticas para crianças com TEA, com foco em resultados práticos e baseados em evidências. Coordeno a equipe de terapeutas ocupacionais de uma clínica multidisciplinar de referência em Vitória de Santo Antão.</p>
+    <p class="rotulo">Prazer,</p>
+    <h2 class="apresenta__titulo">Terapeuta ocupacional e fundadora do CAISA</h2>
+    <p>Eu sou a Marcela Oliveira, <b>doutora em Saúde da Criança e do Adolescente pela UFPE</b>, com certificação internacional em Integração Sensorial de Ayres pela USC/ASI.</p>
+    <p>São <b>mais de 10 anos</b> entre a prática clínica, a docência, a supervisão e a formação de terapeutas ocupacionais. Coordeno a equipe de TOs de uma clínica multidisciplinar de referência em Vitória de Santo Antão e sou coautora do livro <b>Guia Prático de Intervenção para Autismo para Terapeutas Ocupacionais</b>.</p>
     <p>Criei o CAISA, o Círculo de Aprendizagem em Integração Sensorial de Ayres, para levar esse raciocínio clínico a outras terapeutas.</p>
   </div>
   <div class="carta-wrap">
@@ -169,31 +234,54 @@
   </div>
 </section>
 
+<section class="day" id="caisa-day">
+  <div class="day__in">
+    <div>
+      <p class="rotulo">Experiência presencial · Recife</p>
+      <h2 class="day__titulo">CAISA <em>Day</em></h2>
+      <p class="day__eixos">Clínica • Carreira • Essência</p>
+      <p class="day__texto">Uma noite para terapeutas ocupacionais interromperem o automático, olharem para a própria trajetória e enxergarem com mais consciência os próximos movimentos profissionais. Criada e conduzida por mim.</p>
+      <blockquote class="day__citacao">
+        <p>“Uma noite para te mover, fazer você pensar e enxergar novos horizontes dentro da Terapia Ocupacional e em diferentes espaços.”</p>
+        <small>Tayná Monteiro · participante do CAISA DAY 2025</small>
+      </blockquote>
+      <div class="day__acao"><a class="botao botao--ouro" href="https://caisaday2026.lovable.app/" target="_blank" rel="noopener">Conhecer o CAISA DAY</a></div>
+    </div>
+    <div class="colagem">
+      <figure><img src="img/day-turma.webp" alt="Terapeutas ocupacionais reunidas no CAISA DAY 2025" width="1400" height="933" loading="lazy"></figure>
+      <figure><img src="img/day-abraco.webp" alt="Marcela abraça uma participante" width="900" height="600" loading="lazy"></figure>
+      <figure><img src="img/day-conversa.webp" alt="Marcela com uma participante" width="900" height="600" loading="lazy"></figure>
+      <figcaption>CAISA Day 2025</figcaption>
+    </div>
+  </div>
+</section>
+
 <main class="produtos" id="produtos">
   <header class="topo">
-    <p class="topo__nome">Produtos</p>
+    <p class="rotulo">Produtos</p>
     <h2 class="topo__titulo">Conheça os meus <em>produtos</em></h2>
     <p class="topo__sub">Escolha o próximo passo para sustentar seu raciocínio clínico em Integração Sensorial.</p>
   </header>
 
   <div class="cartoes">
-    <article class="cartao cartao--escuro">
+    <article class="cartao cartao--verde">
+      <div class="cartao__foto"><img src="img/marcela-supervisao.webp" alt="Marcela sentada, de blazer preto" width="760" height="933" loading="lazy"></div>
       <div class="cartao__corpo">
-        <p class="cartao__tag">Lista VIP</p>
+        <p class="rotulo">Lista VIP</p>
         <h3 class="cartao__nome">Supervisão <em>CAISA</em></h3>
         <p class="cartao__para">A maior supervisão para terapeutas ocupacionais.</p>
         <ul>
           <li>Acompanhamento clínico com a <b>Dra. Marcela Oliveira</b></li>
           <li>Entre na <b>lista VIP</b> e saiba primeiro da abertura das vagas</li>
         </ul>
-        <a class="botao" href="https://circulodeaprendizagem.com.br/" target="_blank" rel="noopener">Entrar na lista VIP</a>
+        <a class="botao botao--ouro" href="https://circulodeaprendizagem.com.br/" target="_blank" rel="noopener">Entrar na lista VIP</a>
       </div>
-      <div class="cartao__arte"><img src="img/produto-supervisao-caisa.webp" alt="CAISA" width="720" height="720" loading="lazy"></div>
     </article>
 
     <article class="cartao">
+      <div class="cartao__foto"><img src="img/marcela-isa.webp" alt="Marcela trabalhando ao notebook" width="760" height="1140" loading="lazy"></div>
       <div class="cartao__corpo">
-        <p class="cartao__tag">Imersão</p>
+        <p class="rotulo">Imersão gravada</p>
         <h3 class="cartao__nome">Observação Clínica <em>em ISA</em></h3>
         <p class="cartao__para">Para terapeuta ocupacional que quer estruturar sua avaliação em ISA mesmo nos contextos mais desafiadores.</p>
         <ul>
@@ -204,48 +292,47 @@
         </ul>
         <a class="botao" href="https://circulodeaprendizagem.com.br/observacao-isa" target="_blank" rel="noopener">Conhecer a Imersão</a>
       </div>
-      <div class="cartao__arte cartao__arte--quadrada"><img src="img/produto-observacao-isa.webp" alt="Imersão Observação Clínica em ISA" width="590" height="590" loading="lazy"></div>
     </article>
 
-    <article class="cartao cartao--medio">
+    <article class="cartao">
+      <div class="cartao__foto"><img src="img/marcela-workshop.webp" alt="Marcela de blazer branco, sorrindo" width="760" height="1140" loading="lazy"></div>
       <div class="cartao__corpo">
-        <p class="cartao__tag">Workshop</p>
+        <p class="rotulo">Workshop</p>
         <h3 class="cartao__nome">Disfunção de <em>Integração Sensorial</em></h3>
         <p class="cartao__para">Para terapeuta ocupacional que quer compreender melhor as disfunções de integração sensorial na prática clínica.</p>
         <a class="botao" href="https://circulodeaprendizagem.com.br/workshop-dis/" target="_blank" rel="noopener">Conhecer o Workshop</a>
       </div>
-      <div class="cartao__arte"><img src="img/produto-workshop-dis.webp" alt="Workshop Disfunção de Integração Sensorial" width="720" height="720" loading="lazy"></div>
     </article>
 
-    <article class="cartao">
+    <article class="cartao cartao--verde">
+      <div class="cartao__foto"><img src="img/marcela-empresas.webp" alt="Marcela sentada, de blazer preto e calça clara" width="760" height="1013" loading="lazy"></div>
       <div class="cartao__corpo">
-        <p class="cartao__tag">Para clínicas</p>
+        <p class="rotulo">Para clínicas</p>
         <h3 class="cartao__nome">Supervisão <em>para Empresas</em></h3>
         <p class="cartao__para">Para clínicas e equipes de terapia ocupacional que querem supervisão em Integração Sensorial.</p>
-        <a class="botao" href="https://form.respondi.app/OhuXcnHL" target="_blank" rel="noopener">Fazer minha aplicação</a>
+        <a class="botao botao--ouro" href="https://form.respondi.app/OhuXcnHL" target="_blank" rel="noopener">Fazer minha aplicação</a>
       </div>
-      <div class="cartao__arte"><img src="img/produto-supervisao-empresas.webp" alt="Supervisão para Empresas" width="720" height="720" loading="lazy"></div>
     </article>
   </div>
 </main>
 
 <section class="contato">
-  <p class="contato__rot">Dúvidas?</p>
+  <p class="rotulo">Dúvidas?</p>
   <a class="linha" href="https://wa.me/558182967993" target="_blank" rel="noopener">
     <span class="linha__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></span>
-    <span><b>Fale com a equipe no WhatsApp</b><small>Tire suas dúvidas sobre os produtos</small></span>
+    <span class="linha__txt"><b>Fale com a equipe no WhatsApp</b><small>Tire suas dúvidas sobre os produtos</small></span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
   <a class="linha" href="https://www.instagram.com/dra.marcelaoliveirato" target="_blank" rel="noopener">
     <span class="linha__icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-    <span><b>@dra.marcelaoliveirato</b><small>Acompanhe no Instagram</small></span>
+    <span class="linha__txt"><b>@dra.marcelaoliveirato</b><small>Acompanhe no Instagram</small></span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 </section>
 
 <footer class="rodape">
-  <p class="rodape__frase">Aprenda a enxergar o que está diante de você <em>com olhar clínico estruturado.</em></p>
-  <p class="rodape__nome">Dra. Marcela Oliveira</p>
+  <p class="rodape__frase">Toda transformação profissional começa antes da ação: <em>começa na forma como você pensa.</em></p>
+  <p class="rodape__assina">Marcela Oliveira</p>
   <nav class="redes" aria-label="Redes da Marcela">
     <a href="https://www.instagram.com/dra.marcelaoliveirato" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
     <a href="https://wa.me/558182967993" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg></a>
