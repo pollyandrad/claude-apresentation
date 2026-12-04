@@ -138,11 +138,40 @@ p{margin:0}
 .st .lead{color:#e3e1da;margin-bottom:14px}
 @media(max-width:820px){.method .head{grid-template-columns:1fr}.cyc{grid-template-columns:1fr}.cyc .stick{top:72px;height:auto;padding:12px 0;background:var(--night);z-index:2}.cyc svg{width:min(70vw,300px)}.steps .st{min-height:auto;padding:48px 0;opacity:1}}
 
-/* stack */
-.stack2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,6vw,90px);align-items:center}
-.iso{width:100%;height:auto;overflow:visible}
-.iso text{font-family:"Inter Tight",sans-serif}
-@media(max-width:900px){.stack2{grid-template-columns:1fr}}
+/* camadas: dobra fixa que se monta com o scroll */
+.pin{height:360vh;position:relative;background:var(--paper)}
+.pinbox{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
+.gridbg{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(30deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px),repeating-linear-gradient(150deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px);mask-image:radial-gradient(ellipse 70% 70% at 35% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 35% 50%,#000 30%,transparent 80%)}
+.pgrid{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:center}
+.isoB svg{width:100%;height:auto;max-height:84svh;display:block;overflow:visible}
+.isoB text{font:500 11px "Inter Tight",sans-serif;letter-spacing:.16em;fill:var(--mute)}
+.isoB .tile{opacity:0;transform:translateY(-46px);transition:transform .75s cubic-bezier(.3,1.55,.55,1),opacity .35s}
+.isoB .tile.on{opacity:1;transform:none}
+.isoB .lyr{opacity:0;transform:translateY(-170px);transition:transform 1.05s cubic-bezier(.2,.85,.2,1),opacity .5s}
+.isoB .lyr.on{opacity:1;transform:none}
+.isoB .glowr{opacity:0;transition:opacity .8s .3s}.isoB .glowr.on{opacity:1}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:30px}
+.prog i{height:2px;background:var(--line);position:relative;overflow:hidden}
+.prog b{position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.items{display:grid}
+.it{grid-area:1/1;opacity:0;transform:translateY(26px);transition:opacity .55s,transform .7s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+.it.on{opacity:1;transform:none;pointer-events:auto}
+.it .n{font-family:"Instrument Serif",serif;font-size:64px;line-height:1}
+.it .label{margin:8px 0 20px}
+.it h3{margin-bottom:14px}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:8px}.isoB svg{max-height:50svh;margin:0 auto}.it .n{font-size:44px}.it .label{margin:4px 0 10px}.it h3{font-size:24px;margin-bottom:8px}.it p{font-size:15px}.prog{margin-bottom:16px}}
+
+/* passagens */
+.cur{position:relative}
+.cur .hero{position:sticky;top:0;z-index:0}
+.cur .hero>.wrap,.cur .hero .ringbox{will-change:transform,opacity}
+#problema{position:relative;z-index:1;background:var(--paper);border-radius:30px 30px 0 0;box-shadow:0 -40px 80px rgba(0,0,0,.45)}
+main>section,main>div{position:relative}
+.grow{will-change:clip-path}
+.w{padding:0 .08em .12em 0;margin-right:-.08em}
+h2 .w>span,.quote .w>span{transform:translateY(110%)}
+h2.in .w>span{transform:none}
+.marq div{will-change:transform}
 
 /* deliverables */
 .dl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);margin-top:clamp(40px,6vw,80px)}
@@ -225,7 +254,7 @@ footer{background:var(--night);color:var(--mute-d);border-top:1px solid var(--li
 footer .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:32px}
 footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22px}
 
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.w>span{transform:none}.scrub .t{opacity:1}#intro{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}h2 .w>span{transform:none}.isoB .tile,.isoB .lyr{opacity:1;transform:none}.pin{height:auto}.pinbox{position:relative;height:auto;padding:60px 0}.rv{opacity:1;transform:none}.w>span{transform:none}.scrub .t{opacity:1}#intro{display:none}}
 </style>
 </head>
 <body>
@@ -271,6 +300,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 
 <main id="top">
 
+<div class="cur">
 <!-- HERO -->
 <section class="hero dark" data-nav="dark" data-rail>
   <div class="glow"></div>
@@ -298,6 +328,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
     </div>
   </div>
 </section>
+</div>
 
 <!-- STAT -->
 <section class="band" data-nav="light" data-rail style="padding-top:0">
@@ -313,7 +344,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 </section>
 
 <!-- MÉTODO -->
-<section class="band dark method" data-nav="dark" data-rail id="metodo">
+<section class="band dark method grow" data-nav="dark" data-rail id="metodo">
   <div class="wrap">
     <div class="head">
       <div><p class="label rv" style="margin-bottom:24px">O método</p><h2 class="rv">Cinco <span class="mark"><em>etapas</em></span> que se repetem a cada ciclo.</h2></div>
@@ -327,14 +358,20 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 </section>
 
 <!-- CAMADAS -->
-<section class="band" data-nav="light" data-rail id="camadas">
-  <div class="wrap stack2">
-    <div>
-      <p class="label rv" style="margin-bottom:24px">Como trabalhamos</p>
-      <h2 class="rv">Redesenhamos a operação comercial para agentes de IA e pessoas <span class="mark"><em>trabalharem juntos.</em></span></h2>
-      <p class="lead mute rv d1" style="margin-top:26px">Um engenheiro de receita atua dentro da sua operação, com dados próprios de empresas do Brasil. As respostas voltam para a base e cada ciclo começa mais informado.</p>
+<section class="band" data-nav="light" data-rail id="camadas" style="padding-bottom:0">
+  <div class="wrap">
+    <p class="label rv" style="margin-bottom:24px">Como trabalhamos</p>
+    <h2 class="rv">Engenharia de receita, <span class="mark"><em>camada por camada.</em></span></h2>
+    <p class="lead mute rv d1" style="margin-top:26px">Redesenhamos a operação comercial para agentes de IA e pessoas trabalharem juntos. Um engenheiro de receita atua dentro da sua operação, com dados próprios de empresas do Brasil.</p>
+  </div>
+</section>
+<section class="pin" data-nav="light" id="pin">
+  <div class="pinbox">
+    <div class="gridbg"></div>
+    <div class="wrap pgrid">
+      <div class="isoB"><svg id="iso" viewBox="-370 -300 670 470" role="img" aria-label="Três camadas que se empilham: fundação de dados, modelagem de dados e ativação de dados"></svg></div>
+      <div class="ltxt"><div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="items" id="litems"></div></div>
     </div>
-    <svg class="iso" id="iso" viewBox="0 0 640 470" role="img" aria-label="Três camadas: fundação de dados, modelagem de dados e ativação de dados"></svg>
   </div>
 </section>
 
@@ -351,7 +388,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 </section>
 
 <!-- ION DEMO -->
-<section class="band dark" data-nav="dark" data-rail id="ion">
+<section class="band dark grow" data-nav="dark" data-rail id="ion">
   <div class="wrap demo">
     <div>
       <p class="label rv" style="margin-bottom:24px">Ion Intelligence e Agent</p>
@@ -372,7 +409,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 <section class="band dark" data-nav="dark" data-rail id="fundador" style="border-top:1px solid var(--line-d)">
   <div class="wrap">
     <p class="label rv" style="margin-bottom:32px">Quem está por trás</p>
-    <p class="quote rv">“Receita é ciência. Cada venda, ganha ou perdida, ensina a operação.”</p>
+    <p class="quote" id="quote">“Receita é ciência. Cada venda, ganha ou perdida, ensina a operação.”</p>
     <div class="who rv d1">
       <div class="av" aria-hidden="true">GP</div>
       <div><b>Gabriel Pereira, MSc · Fundador e CEO</b><span>Engenheiro de machine learning, mestre em IA pelo CIn/UFPE e autor na trilha principal da ACM SIGIR 2026.</span></div>
@@ -389,7 +426,7 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
 </section>
 
 <!-- FINAL -->
-<section class="band dark final" data-nav="dark" data-rail>
+<section class="band dark final grow" data-nav="dark" data-rail>
   <div class="glow"></div>
   <div class="wrap" style="position:relative">
     <div class="ringbox rv"><svg style="width:100%;aspect-ratio:1"><use href="#ring"/></svg></div>
@@ -454,6 +491,16 @@ function split(el){
   el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(.12+i*.09)+'s');
 }
 split($('#heroTitle'));
+function splitNode(el){
+  const out=[];
+  [...el.childNodes].forEach(n=>{
+    if(n.nodeType===3)n.textContent.split(/(\s+)/).forEach(t=>out.push(/\S/.test(t)?`<span class="w"><span>${t}</span></span>`:t));
+    else out.push(`<span class="w"><span>${n.outerHTML}</span></span>`);
+  });
+  el.innerHTML=out.join('');
+  el.querySelectorAll('.w>span').forEach((s,i)=>s.style.transitionDelay=(i*.055)+'s');
+}
+$$('h2.rv').forEach(h=>{h.classList.remove('rv');splitNode(h)});
 
 /* ---------- scrub text ---------- */
 const sc=$('#scrub');
@@ -466,6 +513,8 @@ const sc=$('#scrub');
   sc.innerHTML=out.join('');
 })();
 const scT=[...sc.querySelectorAll('.t')];
+const qt=$('#quote');qt.innerHTML=qt.textContent.split(/(\s+)/).map(t=>/\S/.test(t)?`<span class="t">${t}</span>`:t).join('');
+const qT=[...qt.querySelectorAll('.t')];qt.classList.add('scrub');qt.style.cssText='font-size:clamp(36px,5.2vw,72px);font-weight:400;letter-spacing:-.01em;line-height:1.05';
 
 /* ---------- scatter (fragmentos dispersos) ---------- */
 const FR=[['Contatos',8,12],['Objeções',58,4],['Motivos de perda',30,40],['Planilha v7',70,46],['Anotações',4,70],['Conversas',48,78],['E-mail',80,22],['Áreas',22,92]];
@@ -502,32 +551,66 @@ function setStep(i){
 }
 setStep(0);
 
-/* ---------- pilha isométrica ---------- */
-const iso=$('#iso');
-const LAY=[
- {n:'Ativação',k:'03',t:'Ativação de dados',s:'Agentes em e-mail, LinkedIn, WhatsApp e ligação',top:'#f4d31f',l:'#d8b80f',r:'#b99d08',tx:'#121211'},
- {n:'Modelagem',k:'02',t:'Modelagem de dados',s:'Sinais de compra e prioridade de contas',top:'#f4f3ef',l:'#cfcdc6',r:'#b5b2aa',tx:'#121211'},
- {n:'Fundação',k:'01',t:'Fundação de dados',s:'Base própria de empresas brasileiras',top:'#1b1b1a',l:'#0b0b0b',r:'#000',tx:'#f1f0ec'}
-];
-function drawIso(gap){
-  const W=300,H=150,T=20,x0=20;
-  let h='';
-  LAY.forEach((L,i)=>{
-    const y=40+i*gap;
-    const top=`${x0+W/2},${y} ${x0+W},${y+H/2} ${x0+W/2},${y+H} ${x0},${y+H/2}`;
-    const lf=`${x0},${y+H/2} ${x0+W/2},${y+H} ${x0+W/2},${y+H+T} ${x0},${y+H/2+T}`;
-    const rt=`${x0+W/2},${y+H} ${x0+W},${y+H/2} ${x0+W},${y+H/2+T} ${x0+W/2},${y+H+T}`;
-    h=`<g><polygon points="${lf}" fill="${L.l}" stroke="#121211" stroke-width=".8"/><polygon points="${rt}" fill="${L.r}" stroke="#121211" stroke-width=".8"/><polygon points="${top}" fill="${L.top}" stroke="#121211" stroke-width=".8"/>`+
-      `<text x="${x0+W/2}" y="${y+H*.74+4}" text-anchor="middle" font-size="12" letter-spacing="2.4" fill="${L.tx}" font-weight="500">${L.n.toUpperCase()}</text>`+
-      `<line x1="${x0+W+12}" y1="${y+H/2+T/2}" x2="${x0+W+44}" y2="${y+H/2+T/2}" stroke="#121211" stroke-dasharray="2 4"/><circle cx="${x0+W+12}" cy="${y+H/2+T/2}" r="2.5" fill="#121211"/>`+
-      `<text x="${x0+W+56}" y="${y+H/2+T/2-6}" font-size="11" fill="#6a6964">${L.k}</text><text x="${x0+W+78}" y="${y+H/2+T/2-6}" font-size="17" font-weight="500" fill="#121211">${L.t}</text>`+
-      `<text x="${x0+W+78}" y="${y+H/2+T/2+14}" font-size="13" fill="#6a6964">${L.s}</text></g>`+h;
-  });
-  const yb=40+2*gap+H/2+T/2,yt=40+H/2;
-  h=`<path d="M8 ${yb} C -14 ${yb}, -14 ${yt}, 8 ${yt}" fill="none" stroke="#121211" stroke-width="1"/><path d="M2 ${yt-5} 8 ${yt} 2 ${yt+5}" fill="none" stroke="#121211"/>`+h;
-  iso.innerHTML=h;
+/* ---------- camadas: montagem isométrica ---------- */
+const iso=$('#iso'),pin=$('#pin');
+const S=54,C3=.866;
+const P=(x,y,z)=>`${((x-y)*C3*S).toFixed(1)},${((x+y)*.5*S-z*S).toFixed(1)}`;
+function slab(x,y,w,d,z,h,c,sw=.7){
+  const t=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)].join(' ');
+  const l=[P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)].join(' ');
+  const r=[P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)].join(' ');
+  const st=`stroke="#121211" stroke-width="${sw}" stroke-linejoin="round"`;
+  return `<polygon points="${l}" fill="${c[1]}" ${st}/><polygon points="${r}" fill="${c[2]}" ${st}/><polygon points="${t}" fill="${c[0]}" ${st}/>`;
 }
-drawIso(140);
+const dia=(x,y)=>{const [a,b]=P(x,y,0).split(',').map(Number);return `<path d="M${a} ${b-6}l7 6-7 6-7-6z" fill="#121211"/>`};
+(function(){
+  let h='';
+  // contorno e marcadores no chão
+  h+=`<polygon points="${[P(-2.7,-2.7,0),P(2.7,-2.7,0),P(2.7,2.7,0),P(-2.7,2.7,0)].join(' ')}" fill="none" stroke="#121211" stroke-width=".8"/>`;
+  h+=dia(-2.7,-2.7)+dia(2.7,-2.7)+dia(2.7,2.7)+dia(-2.7,2.7);
+  // guias verticais tracejadas
+  [[-2,2],[2,-2]].forEach(([x,y])=>{const [a,b]=P(x,y,0).split(',');const [,b2]=P(x,y,3.1).split(',');h+=`<line x1="${a}" y1="${b}" x2="${a}" y2="${b2}" stroke="#121211" stroke-opacity=".25" stroke-dasharray="2 5"/>`});
+  // camada 1: fundação
+  h+=`<g class="lyr on" id="L0">`+slab(-2,-2,4,4,0,.34,['#1d1d1c','#0d0d0c','#050505']);
+  const bt=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)bt.push([i,j]);
+  bt.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
+  bt.forEach(([i,j])=>{h+=`<g class="tile t0">${slab(-1.68+i*1.25,-1.68+j*1.25,1.06,1.06,.34,.17,['#34332f','#1f1e1c','#141413'],.6)}</g>`});
+  h+=`<text x="${-5.4*C3*S-22}" y="${4}" text-anchor="end">FUNDAÇÃO</text></g>`;
+  // camada 2: modelagem
+  const z2=1.3;
+  h+=`<g class="lyr" id="L1">`+slab(-2,-2,4,4,z2,.26,['#e6e4dd','#cbc8c0','#b2afa7']);
+  const R2=[[-1.8,-1.8,1.65,.85],[-.05,-1.8,1.85,.85],[-1.8,-.85,.8,.9],[-.9,-.85,1.2,.9],[.4,-.85,1.4,.9],[-1.8,.15,.8,.7],[-.9,.15,2.7,.7],[-1.8,.95,2,.85],[.3,.95,1.5,.85]];
+  R2.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
+  R2.forEach(([x,y,w,d])=>{h+=`<g class="tile t1">${slab(x,y,w,d,z2+.26,.12,['#f7f6f2','#d8d5cd','#c2bfb7'],.6)}</g>`});
+  {const [,yy]=P(-2,2,z2).split(',');h+=`<text x="${-5.4*C3*S-22}" y="${+yy+4}" text-anchor="end">MODELAGEM</text>`}
+  h+=`</g>`;
+  // camada 3: ativação
+  const z3=2.6;
+  h+=`<g class="lyr" id="L2">`+slab(-2,-2,4,4,z3,.26,['#f4d31f','#d9b912','#b89c08']);
+  h+=`<g class="tile t2">${slab(-.85,-.85,1.7,1.7,z3+.26,.16,['#ffe24a','#e6c616','#c6a80b'],.6)}`;
+  h+=`<g transform="matrix(${C3*S} ${.5*S} ${-C3*S} ${.5*S} 0 ${-(z3+.42)*S})"><circle r=".52" fill="none" stroke="#121211" stroke-width=".14"/></g></g>`;
+  {const [,yy]=P(-2,2,z3).split(',');h+=`<text x="${-5.4*C3*S-22}" y="${+yy+4}" text-anchor="end">ATIVAÇÃO</text>`}
+  h+=`</g>`;
+  iso.innerHTML=h;
+})();
+const T0=$$('#iso .t0'),T1=$$('#iso .t1'),T2=$$('#iso .t2'),L1=$('#L1'),L2=$('#L2');
+const LT=[
+ ['Fundação de dados','Base própria de empresas brasileiras.','O Cosmo reúne dados do Google Maps, de diretórios e da web, com enriquecimento em cascata. É a base sobre a qual todo o resto trabalha.'],
+ ['Modelagem de dados','Sinais de compra e prioridade de contas.','Os dados viram critério: quais contas abordar, com qual mensagem e em que momento. Cada hipótese parte daqui.'],
+ ['Ativação de dados','Agentes em e-mail, LinkedIn, WhatsApp e ligação.','O Ion Agent executa com o seu time. As respostas voltam para a base, e cada ciclo começa mais informado.']
+];
+$('#litems').innerHTML=LT.map((t,i)=>`<div class="it" data-i="${i}"><div class="n">0${i+1}</div><div class="label">Camada ${i+1} de 3</div><h3>${t[0]}</h3><p class="lead" style="font-weight:500">${t[1]}</p><p class="mute" style="margin-top:10px">${t[2]}</p></div>`).join('');
+const LI=$$('#litems .it'),PB=$$('.prog b');
+function layers(q){
+  T0.forEach((t,i)=>t.classList.toggle('on',RM||q>.02+i*.03));
+  L1.classList.toggle('on',RM||q>.34);
+  T1.forEach((t,i)=>t.classList.toggle('on',RM||q>.4+i*.027));
+  L2.classList.toggle('on',RM||q>.67);
+  T2.forEach(t=>t.classList.toggle('on',RM||q>.75));
+  const st=q<.34?0:q<.67?1:2;
+  LI.forEach((e,i)=>e.classList.toggle('on',i===st));
+  PB.forEach((b,i)=>b.style.transform=`scaleX(${clamp((q-i/3)*3,0,1)})`);
+}
 
 /* ---------- entregáveis: abas com autoplay ---------- */
 const VIZ={
@@ -602,7 +685,7 @@ $$('details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)$$('details'
 
 /* ---------- reveals ---------- */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
-$$('.rv,.mark,.meter').forEach(e=>io.observe(e));
+$$('.rv,.mark,.meter,h2').forEach(e=>io.observe(e));
 const chatIO=new IntersectionObserver(es=>{if(es[0].isIntersecting){runChat();chatIO.disconnect()}},{threshold:.35});
 chatIO.observe(chat);
 const dlIO=new IntersectionObserver(es=>dlBox.classList.toggle('paused',!es[0].isIntersecting),{threshold:.2});
@@ -616,6 +699,7 @@ const rb=[...rail.querySelectorAll('b')];
 /* ---------- loop de scroll ---------- */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const heroRing=$('#heroRing');let mx=0,my=0;
+const hero=$('.hero'),heroWrap=$('.hero>.wrap'),grows=$$('.grow'),mqEl=$('#mq');let lastY=scrollY,vel=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 function frame(){
   const vh=innerHeight,sy=scrollY,docH=document.documentElement.scrollHeight-vh;
@@ -635,8 +719,16 @@ function frame(){
    scat.querySelectorAll('span').forEach((s,i)=>{const dx=((i%2?1:-1)*(8+i*3))*q,dy=((i%3)-1)*14*q,rot=((i%2?1:-1)*(3+i))*q;s.style.transform=`translate(${dx}px,${dy}px) rotate(${rot}deg)`;s.style.opacity=1-q*.45})}
   // ciclo
   {let best=0;stEls.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.top<vh*.55)best=i});setStep(best)}
-  // pilha isométrica
-  {const r=iso.getBoundingClientRect();const q=clamp((vh*.9-r.top)/(vh*.8),0,1);const g=RM?108:140-q*32;if(Math.abs(g-(iso._g||0))>.4){iso._g=g;drawIso(g)}}
+  // camadas
+  {const r=pin.getBoundingClientRect();layers(clamp(-r.top/(r.height-vh),0,1))}
+  // cortina do hero
+  if(!RM){const k=clamp(sy/vh,0,1);heroWrap.style.transform=`translateY(${-k*60}px) scale(${1-k*.05})`;heroWrap.style.opacity=1-k*.85;hero.style.top=Math.min(0,vh-hero.offsetHeight)+'px'}
+  // bandas escuras que se abrem
+  if(!RM)grows.forEach(g=>{const r=g.getBoundingClientRect();const q=clamp((vh-r.top)/(vh*.75),0,1);g.style.clipPath=q>=1?'none':`inset(0 ${((1-q)*5).toFixed(2)}% round ${((1-q)*44).toFixed(1)}px)`});
+  // citação acende palavra por palavra
+  {const r=qt.getBoundingClientRect();const q=clamp((vh*.85-r.top)/(r.height+vh*.3),0,1);const n=Math.round(q*qT.length);qT.forEach((t,i)=>t.classList.toggle('on',RM||i<n))}
+  // faixa inclina com a velocidade
+  {const v=clamp((sy-lastY)*.25,-7,7);vel+=(v-vel)*.15;lastY=sy;mqEl.style.transform=`skewX(${(-vel).toFixed(2)}deg)`}
 }
 let lenis=null;
 function loop(t){if(lenis)lenis.raf(t);frame();requestAnimationFrame(loop)}
