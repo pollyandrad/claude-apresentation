@@ -141,8 +141,8 @@ p{margin:0}
 /* camadas: dobra fixa que se monta com o scroll */
 .pin{height:360vh;position:relative;background:var(--paper)}
 .pinbox{position:sticky;top:0;height:100svh;display:flex;align-items:center;overflow:hidden}
-.gridbg{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(30deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px),repeating-linear-gradient(150deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px);mask-image:radial-gradient(ellipse 70% 70% at 35% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 35% 50%,#000 30%,transparent 80%)}
-.pgrid{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:center}
+.gridbg{position:absolute;inset:0;pointer-events:none;background-image:repeating-linear-gradient(30deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px),repeating-linear-gradient(150deg,rgba(18,18,17,.07) 0 1px,transparent 1px 46px);mask-image:radial-gradient(ellipse 70% 70% at 68% 50%,#000 30%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 70% 70% at 68% 50%,#000 30%,transparent 80%)}
+.pgrid{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px);align-items:center}
 .isoB svg{width:100%;height:auto;max-height:84svh;display:block;overflow:visible}
 .isoB text{font:500 11px "Inter Tight",sans-serif;letter-spacing:.16em;fill:var(--mute)}
 .isoB .tile{opacity:0;transform:translateY(-46px);transition:transform .75s cubic-bezier(.3,1.55,.55,1),opacity .35s}
@@ -159,7 +159,7 @@ p{margin:0}
 .it .n{font-family:"Instrument Serif",serif;font-size:64px;line-height:1}
 .it .label{margin:8px 0 20px}
 .it h3{margin-bottom:14px}
-@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:8px}.isoB svg{max-height:50svh;margin:0 auto}.it .n{font-size:44px}.it .label{margin:4px 0 10px}.it h3{font-size:24px;margin-bottom:8px}.it p{font-size:15px}.prog{margin-bottom:16px}}
+@media(max-width:900px){.pgrid{grid-template-columns:1fr;gap:8px}.isoB{order:-1}.isoB svg{max-height:50svh;margin:0 auto}.it .n{font-size:44px}.it .label{margin:4px 0 10px}.it h3{font-size:24px;margin-bottom:8px}.it p{font-size:15px}.prog{margin-bottom:16px}}
 
 /* passagens */
 .cur{position:relative}
@@ -369,8 +369,8 @@ footer .logo{color:#f1f0ec;font-size:18px}footer .logo svg{width:22px;height:22p
   <div class="pinbox">
     <div class="gridbg"></div>
     <div class="wrap pgrid">
-      <div class="isoB"><svg id="iso" viewBox="-370 -300 670 470" role="img" aria-label="Três camadas que se empilham: fundação de dados, modelagem de dados e ativação de dados"></svg></div>
       <div class="ltxt"><div class="prog"><i><b></b></i><i><b></b></i><i><b></b></i></div><div class="items" id="litems"></div></div>
+      <div class="isoB"><svg id="iso" viewBox="-290 -300 690 470" role="img" aria-label="Três camadas que se empilham: fundação de dados, modelagem de dados e ativação de dados"></svg></div>
     </div>
   </div>
 </section>
@@ -575,21 +575,21 @@ const dia=(x,y)=>{const [a,b]=P(x,y,0).split(',').map(Number);return `<path d="M
   const bt=[];for(let i=0;i<3;i++)for(let j=0;j<3;j++)bt.push([i,j]);
   bt.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1])||a[0]-b[0]);
   bt.forEach(([i,j])=>{h+=`<g class="tile t0">${slab(-1.68+i*1.25,-1.68+j*1.25,1.06,1.06,.34,.17,['#34332f','#1f1e1c','#141413'],.6)}</g>`});
-  h+=`<text x="${-5.4*C3*S-22}" y="${4}" text-anchor="end">FUNDAÇÃO</text></g>`;
+  h+=`<text x="${5.4*C3*S+22}" y="${4}" text-anchor="start">FUNDAÇÃO</text></g>`;
   // camada 2: modelagem
   const z2=1.3;
   h+=`<g class="lyr" id="L1">`+slab(-2,-2,4,4,z2,.26,['#e6e4dd','#cbc8c0','#b2afa7']);
   const R2=[[-1.8,-1.8,1.65,.85],[-.05,-1.8,1.85,.85],[-1.8,-.85,.8,.9],[-.9,-.85,1.2,.9],[.4,-.85,1.4,.9],[-1.8,.15,.8,.7],[-.9,.15,2.7,.7],[-1.8,.95,2,.85],[.3,.95,1.5,.85]];
   R2.sort((a,b)=>(a[0]+a[1])-(b[0]+b[1]));
   R2.forEach(([x,y,w,d])=>{h+=`<g class="tile t1">${slab(x,y,w,d,z2+.26,.12,['#f7f6f2','#d8d5cd','#c2bfb7'],.6)}</g>`});
-  {const [,yy]=P(-2,2,z2).split(',');h+=`<text x="${-5.4*C3*S-22}" y="${+yy+4}" text-anchor="end">MODELAGEM</text>`}
+  {const [,yy]=P(-2,2,z2).split(',');h+=`<text x="${5.4*C3*S+22}" y="${+yy+4}" text-anchor="start">MODELAGEM</text>`}
   h+=`</g>`;
   // camada 3: ativação
   const z3=2.6;
   h+=`<g class="lyr" id="L2">`+slab(-2,-2,4,4,z3,.26,['#f4d31f','#d9b912','#b89c08']);
   h+=`<g class="tile t2">${slab(-.85,-.85,1.7,1.7,z3+.26,.16,['#ffe24a','#e6c616','#c6a80b'],.6)}`;
   h+=`<g transform="matrix(${C3*S} ${.5*S} ${-C3*S} ${.5*S} 0 ${-(z3+.42)*S})"><circle r=".52" fill="none" stroke="#121211" stroke-width=".14"/></g></g>`;
-  {const [,yy]=P(-2,2,z3).split(',');h+=`<text x="${-5.4*C3*S-22}" y="${+yy+4}" text-anchor="end">ATIVAÇÃO</text>`}
+  {const [,yy]=P(-2,2,z3).split(',');h+=`<text x="${5.4*C3*S+22}" y="${+yy+4}" text-anchor="start">ATIVAÇÃO</text>`}
   h+=`</g>`;
   iso.innerHTML=h;
 })();
