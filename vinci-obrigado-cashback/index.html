@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua compra está confirmada | Vinci Society</title>
+<meta name="description" content="Sua compra da Formação Social Media está confirmada.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#EAE0CA">
+<link rel="icon" href="img/marca/icone-tvc-64.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/marca/icone-tvc-180.png">
+<link rel="preload" href="fonts/AwesomeSerif-MediumRegular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Denostill-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Awesome Serif'; src: url('fonts/AwesomeSerif-MediumRegular.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Awesome Serif'; src: url('fonts/AwesomeSerif-BoldRegular.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Denostill'; src: url('fonts/Denostill-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Denostill'; src: url('fonts/Denostill-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Denostill'; src: url('fonts/Denostill-Semibold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Denostill'; src: url('fonts/Denostill-Bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }html,body{background:#EAE0CA;margin:0}
+html,body{background:#EAE0CA;margin:0}
+.pagina { display: block; position: relative; isolation: isolate; text-align: left; letter-spacing: normal; text-transform: none; }
+
+
+.pagina {
+  --creme: #EAE0CA; --creme-forte: #EFE6D3; --bege-claro: #E0D4BA; --papel: #D6CAAF;
+  --tinta: #58371A; --texto: #2E1C0E; --texto-2: #5A4029;
+  --linha: rgba(88, 55, 26, 0.22); --linha-forte: rgba(88, 55, 26, 0.5);
+  --rosa: #EB6FA1; --rosa-escuro: #DD5A8E; --rosa-tinta: #A93E6E;
+  --noite: #2A1A0D; --noite-texto: #EFE6D3; --noite-2: rgba(239, 230, 211, 0.72);
+  --serifa: 'Awesome Serif', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Denostill', 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --margem: 20px; --largura: 1180px; --ritmo: clamp(48px, 6.5vw, 96px);
+  --sombra-papel: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 24px 48px -30px rgba(46, 28, 14, 0.45);
+}
+@media (min-width: 600px) { .pagina { --margem: 40px; } }
+@media (min-width: 1200px) { .pagina { --margem: 56px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+.pagina { margin: 0; background: var(--creme); color: var(--texto); font: 400 1.0625rem/1.6 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+::selection { background: var(--rosa); color: var(--texto); }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+a, button, summary { -webkit-tap-highlight-color: rgba(88, 55, 26, 0.1); touch-action: manipulation; }
+.pular { position: absolute; left: var(--margem); top: -10rem; z-index: 60; background: var(--tinta); color: var(--creme); padding: 10px 16px; }
+.pular:focus { top: 12px; }
+.moldura { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+.titulo { font: 500 clamp(2rem, 3.9vw, 3.25rem)/1.04 var(--serifa); color: var(--tinta); letter-spacing: -0.015em; text-wrap: balance; }
+.sec-cabeca { display: grid; justify-items: center; gap: 12px; max-width: 780px; margin: 0 auto clamp(28px, 3.6vw, 48px); text-align: center; }
+
+
+.botao {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 30px;
+  background: var(--rosa); color: var(--texto); text-decoration: none; border-radius: 2px; text-align: center;
+  font: 700 1rem/1.2 var(--sans); letter-spacing: 0.01em;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 12px 26px -14px rgba(160, 40, 90, 0.6);
+  transition: background-color 0.25s, transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.botao::after { content: ''; position: absolute; inset: 0 auto 0 0; width: 60%; z-index: -1; background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent); transform: translateX(-120%) skewX(-16deg); }
+@media (hover: hover) {
+  .botao:hover { background: var(--rosa-escuro); transform: translateY(-2px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset, 0 18px 30px -14px rgba(160, 40, 90, 0.7); }
+  .botao:hover::after { transform: translateX(260%) skewX(-16deg); transition: transform 0.9s var(--ease); }
+}
+.botao:active { transform: translateY(0) scale(0.98); transition-duration: 0.1s; }
+.botao-grande { min-height: 62px; padding: 0 32px; font-size: 1.0625rem; }
+.up-recusa { display: inline-block; padding: 12px 4px; font-size: 0.9375rem; color: var(--texto-2); text-underline-offset: 4px; text-decoration-thickness: 1px; }
+@media (hover: hover) { .up-recusa:hover { color: var(--tinta); } }
+
+
+.confirmacao { position: relative; z-index: 2; background: var(--noite); color: var(--noite-texto); font-size: 0.9375rem; }
+.confirmacao-grade { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 14px; }
+.confirmacao-ok { display: flex; align-items: center; gap: 12px; }
+.confirmacao-check { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #5DA36E; }
+.confirmacao-check svg { width: 16px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.confirmacao-passo { color: var(--noite-2); }
+.confirmacao-passo strong { color: #F6C9DA; font-weight: 600; }
+.pagina.recusou .confirmacao-passo { display: none; }
+
+
+.com-papel { position: relative; isolation: isolate; }
+.com-papel::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--papel) url('img/kv/papel-movel-900.webp') center top / 100% auto repeat-y; -webkit-mask-image: linear-gradient(#000 calc(100% - 120px), transparent); mask-image: linear-gradient(#000 calc(100% - 120px), transparent); }
+@media (min-width: 900px) { .com-papel::before { background: var(--papel) url('img/kv/papel-1920.webp') center / cover no-repeat; } }
+.up-heroi { padding: clamp(32px, 5vw, 72px) 0 var(--ritmo); }
+.up-heroi-grade { display: grid; gap: 24px; justify-items: center; text-align: center; }
+.up-heroi-texto { display: grid; justify-items: center; gap: 10px; max-width: 760px; }
+.up-titulo { font: 500 clamp(2.25rem, 5.4vw, 4.25rem)/1 var(--serifa); color: var(--tinta); letter-spacing: -0.02em; text-wrap: balance; }
+.up-apoio { max-width: 52ch; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); color: var(--texto-2); text-wrap: pretty; }
+.up-video { width: min(100%, 880px); }
+.up-video-tela { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: clamp(12px, 1.6vw, 20px); background: var(--noite); box-shadow: 0 40px 80px -40px rgba(46, 28, 14, 0.75); }
+.up-video-tela img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform 0.8s var(--ease); }
+.up-video-tela::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(31, 18, 8, 0.8)); }
+.up-video-play { position: absolute; left: 50%; top: 46%; z-index: 1; width: 76px; height: 76px; translate: -50% -50%; border-radius: 50%; background: rgba(235, 111, 161, 0.95); box-shadow: 0 0 0 12px rgba(235, 111, 161, 0.25); transition: scale 0.3s var(--ease); }
+.up-video-play span { position: absolute; left: 30px; top: 25px; border-style: solid; border-width: 13px 0 13px 21px; border-color: transparent transparent transparent var(--texto); }
+.up-video-legenda { position: absolute; left: clamp(16px, 2.4vw, 28px); bottom: clamp(14px, 2vw, 24px); z-index: 1; display: grid; gap: 2px; text-align: left; color: var(--noite-texto); font-size: 0.9375rem; }
+.up-video-legenda strong { font: 500 clamp(1.25rem, 2vw, 1.625rem)/1.1 var(--serifa); }
+.up-video-tela.em-breve::before { content: 'Vídeo em breve'; position: absolute; left: 50%; top: 64%; z-index: 2; translate: -50% 0; padding: 6px 12px; border-radius: 99px; background: rgba(31, 18, 8, 0.75); font: 600 0.6875rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--noite-texto); white-space: nowrap; }
+.up-video-tela iframe, .up-video-tela video { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; background: #000; }
+@media (hover: hover) { .up-video-tela:hover img { transform: scale(1.03); } .up-video-tela:hover .up-video-play { scale: 1.08; } }
+.up-acao { display: grid; justify-items: center; gap: 4px; width: min(100%, 460px); }
+.up-acao .botao { width: 100%; }
+
+
+.up-porque { padding: var(--ritmo) 0; }
+.up-porque-grade { display: grid; gap: 20px; max-width: 980px; }
+.up-porque-texto { display: grid; gap: 14px; color: var(--texto-2); font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+.up-porque-texto strong { color: var(--tinta); font-weight: 600; }
+@media (min-width: 900px) { .up-porque-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; } }
+
+
+.up-dias { padding: var(--ritmo) 0; background: linear-gradient(var(--creme), var(--bege-claro) 140px, var(--bege-claro) calc(100% - 140px), var(--creme)); }
+.up-dias-lista { display: grid; gap: 28px; }
+.up-dia { display: grid; align-content: start; gap: 8px; color: var(--texto-2); }
+.up-dia img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: clamp(10px, 1.2vw, 16px); margin-bottom: 8px; filter: sepia(0.2); }
+.up-dia-num { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--rosa-tinta); }
+.up-dia h3 { font: 500 clamp(1.5rem, 2vw, 1.75rem)/1.1 var(--serifa); color: var(--tinta); }
+.up-dias-nota { margin-top: 20px; font-size: 0.8125rem; color: var(--texto-2); text-align: center; }
+@media (min-width: 900px) { .up-dias-lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; } }
+@media (max-width: 599px) {
+  .up-dias-lista { gap: 18px; }
+  .up-dia { grid-template-columns: 104px minmax(0, 1fr); column-gap: 16px; row-gap: 4px; padding-top: 18px; border-top: 1px solid var(--linha); }
+  .up-dia img { grid-row: 1 / span 3; aspect-ratio: 4 / 5; margin: 0; border-radius: 10px; }
+  .up-dia h3 { font-size: 1.3125rem; }
+  .up-dia p:last-child { font-size: 0.9375rem; line-height: 1.5; }
+}
+
+
+.up-oferta { padding: var(--ritmo) 0; }
+.up-oferta-cartao { display: grid; overflow: hidden; max-width: 980px; margin-inline: auto; border-radius: clamp(16px, 2vw, 26px); box-shadow: 0 50px 90px -50px rgba(20, 10, 4, 0.85); }
+.up-oferta-inclui { display: grid; align-content: center; gap: 20px; padding: clamp(28px, 4vw, 52px); background: radial-gradient(120% 80% at 0% 0%, #3A2514, var(--noite) 60%); color: var(--noite-texto); }
+.up-oferta-titulo { font: 500 clamp(1.75rem, 3vw, 2.5rem)/1.05 var(--serifa); letter-spacing: -0.015em; text-wrap: balance; }
+.up-lista { display: grid; gap: 0; }
+.up-lista li { position: relative; padding: 14px 0 14px 26px; border-top: 1px solid rgba(239, 230, 211, 0.14); color: var(--noite-2); }
+.up-lista li::before { content: ''; position: absolute; left: 2px; top: 22px; width: 8px; height: 8px; background: var(--rosa); transform: rotate(45deg); }
+.up-oferta-preco { display: grid; justify-items: center; align-content: center; gap: 8px; padding: clamp(28px, 4vw, 48px); text-align: center; background: var(--creme-forte) url('img/kv/papel-movel-900.webp') center / cover; }
+.up-oferta-rotulo { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--texto-2); }
+.up-preco { display: flex; align-items: flex-start; gap: 6px; margin-bottom: 10px; font: 500 clamp(3.5rem, 6vw, 4.75rem)/1 var(--serifa); color: var(--tinta); letter-spacing: -0.02em; }
+.up-preco span { margin-top: 0.3em; font-size: 0.36em; letter-spacing: 0; }
+.up-oferta-preco .botao { width: 100%; }
+@media (min-width: 900px) { .up-oferta-cartao { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); } }
+
+
+.up-faq { padding: var(--ritmo) 0; }
+.up-faq-corpo { max-width: 820px; }
+.up-faq .titulo { margin-bottom: clamp(20px, 3vw, 36px); text-align: center; }
+.up-faq-lista { border-top: 1px solid var(--linha-forte); }
+.up-faq details { border-bottom: 1px solid var(--linha-forte); }
+.up-faq summary { position: relative; display: block; padding: 20px 46px 20px 0; cursor: pointer; list-style: none; font: 500 clamp(1.1875rem, 1.6vw, 1.375rem)/1.25 var(--serifa); color: var(--tinta); }
+.up-faq summary::-webkit-details-marker { display: none; }
+.up-faq summary::after { content: ''; position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: linear-gradient(var(--tinta), var(--tinta)) center / 14px 1.5px no-repeat, linear-gradient(var(--tinta), var(--tinta)) center / 1.5px 14px no-repeat; transition: transform 0.35s var(--ease); }
+.up-faq details[open] summary::after { transform: rotate(135deg); }
+.up-faq details p { max-width: 64ch; padding: 0 0 22px; }
+
+
+.rodape-site { padding: clamp(36px, 5vw, 56px) 0; background: var(--noite); color: var(--noite-2); font-size: 0.8125rem; }
+.rodape-site-grade { display: grid; justify-items: center; gap: 18px; text-align: center; }
+.rodape-site-marca { width: 92px; filter: brightness(0) invert(0.92) sepia(0.2); }
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .pagina.js .entra { transition: opacity 0.8s var(--ease), translate 0.9s var(--ease); }
+  .pagina.js .entra:not(.visivel) { opacity: 0; translate: 0 18px; }
+}
+.capturando .entra { opacity: 1 !important; translate: none !important; transition: none !important; }
+
+
+.pagina.js.trancado .revela { display: none !important; }
+.pagina.liberando .revela { animation: revela 0.9s var(--ease) both; }
+@keyframes revela { from { opacity: 0; translate: 0 16px; } }
+@media (prefers-reduced-motion: reduce) { .pagina.liberando .revela { animation: none; } }
+.up-video-tela .up-player, .up-video-tela .up-player iframe { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; border: 0; }
+
+
+.up-video { width: min(100%, 420px, calc(80svh * 9 / 16)); }
+.up-video-tela { aspect-ratio: 9 / 16; }
+.up-video-tela img { object-position: 50% 30%; }
+.up-video-play { top: 50%; }
+@media (min-width: 900px) { .up-video { width: min(100%, 420px, calc((100svh - 300px) * 9 / 16)); } }
+.up-video-legenda { right: clamp(16px, 2.4vw, 28px); text-wrap: balance; }
+
+.up-video { position: relative; }
+.up-video > .up-player { position: absolute; inset: 0; z-index: 3; overflow: hidden; border-radius: clamp(12px, 1.6vw, 20px); background: #000; }
+.up-video > .up-player video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+
+
+[data-oferta][hidden], [data-se][hidden] { display: none !important; }
+
+.a-confirmar { padding: 0 0.15em; border-radius: 2px; background: rgba(235, 111, 161, 0.22); box-shadow: inset 0 -1px 0 var(--rosa); }
+
+
+.up-selo { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--rosa-tinta); }
+.up-chamada { margin-top: 6px; font: 500 clamp(1.25rem, 2vw, 1.625rem)/1.2 var(--serifa); color: var(--texto-2); text-wrap: balance; }
+.up-dias-fecho { max-width: 46ch; margin: clamp(28px, 4vw, 44px) auto 0; font: 500 clamp(1.25rem, 2vw, 1.625rem)/1.25 var(--serifa); color: var(--tinta); text-align: center; text-wrap: balance; }
+
+
+.ub-heroi {
+  --passe: 10px; padding-top: clamp(24px, 4vw, 56px);
+  
+  --quadro: min(100% - 2 * var(--passe), 430px, calc((100svh - 170px) * 9 / 16));
+}
+@media (min-width: 900px) { .ub-heroi { --passe: 14px; } }
+
+@media (max-width: 599px) { .ub-heroi { --quadro: min(100% - 2 * var(--passe), 430px, calc((100svh - 200px) * 9 / 16)); } }
+.ub-heroi .up-heroi-grade { gap: 0; }
+.ub-heroi .up-heroi-texto { gap: clamp(12px, 1.4vw, 18px); max-width: 920px; }
+.ub-titulo { font-size: clamp(1.875rem, 1rem + 3.6vw, 3.5rem); line-height: 1.04; }
+@media (min-width: 600px) { .ub-titulo span { display: inline-block; } }
+.ub-heroi-apoio { max-width: 58ch; font-size: clamp(1rem, 0.8rem + 0.7vw, 1.25rem); line-height: 1.5; text-wrap: balance; }
+.ub-quadro {
+  width: var(--quadro);
+  margin-top: calc(clamp(24px, 3vw, 40px) + var(--passe));
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(46, 28, 14, 0.5), 0 0 0 var(--passe) var(--creme-forte), 0 0 0 calc(var(--passe) + 1px) var(--linha-forte),
+    0 calc(var(--passe) + 34px) 60px -26px rgba(46, 28, 14, 0.55);
+}
+.ub-quadro .up-video-tela, .ub-quadro > .up-player { border-radius: 3px; }
+.ub-quadro .up-video-tela { box-shadow: none; }
+.ub-quadro .up-video-tela::after { background: linear-gradient(rgba(31, 18, 8, 0.04) 40%, rgba(31, 18, 8, 0.3)); }
+
+.ub-heroi .up-acao {
+  width: fit-content; min-width: min(100%, calc(var(--quadro) + 2 * var(--passe) + 2px)); max-width: 100%;
+  margin-top: calc(clamp(28px, 3vw, 40px) + var(--passe));
+}
+.ub-heroi .botao { text-wrap: balance; }
+
+.pagina.cta-b-espera [data-oferta="b"] [data-cta] { visibility: hidden; }
+.pagina.cta-b-chegou [data-oferta="b"] [data-cta] { animation: revela 0.6s var(--ease) both; }
+@media (prefers-reduced-motion: reduce) { .pagina.cta-b-chegou [data-oferta="b"] [data-cta] { animation: none; } }
+
+.ub-formas { padding: var(--ritmo) 0; background: linear-gradient(var(--creme), var(--bege-claro) 140px, var(--bege-claro) calc(100% - 140px), var(--creme)); }
+.ub-apoio { max-width: 56ch; color: var(--texto-2); font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); text-wrap: pretty; }
+.ub-cartoes { display: grid; gap: 16px; }
+.ub-cartao { display: grid; align-content: start; gap: 8px; padding: clamp(22px, 2.6vw, 32px); border: 1px solid var(--linha); border-radius: clamp(12px, 1.4vw, 18px); background: var(--creme-forte); box-shadow: var(--sombra-papel); color: var(--texto-2); }
+.ub-cartao-rotulo { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--rosa-tinta); }
+.ub-cartao h3 { font: 500 clamp(1.5rem, 2vw, 1.75rem)/1.1 var(--serifa); color: var(--tinta); }
+.ub-fecho { max-width: 52ch; margin: clamp(28px, 4vw, 44px) auto 0; font: 500 clamp(1.25rem, 2vw, 1.625rem)/1.25 var(--serifa); color: var(--tinta); text-align: center; text-wrap: balance; }
+@media (min-width: 900px) { .ub-cartoes { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+
+.ub-presente-texto { color: var(--noite-2); font-size: clamp(1.0625rem, 1.3vw, 1.1875rem); }
+.ub-rotulo-claro { font: 600 0.75rem/1.3 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: #F6C9DA; }
+.ub-regra { display: grid; }
+.ub-regra > div { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid rgba(239, 230, 211, 0.14); }
+.ub-regra dt { font-weight: 600; color: var(--noite-texto); }
+.ub-regra dd { margin: 0; color: var(--noite-2); }
+.ub-presente-acao { justify-items: stretch; text-align: left; }
+.ub-presente-acao .up-oferta-rotulo { justify-self: center; text-align: center; }
+.ub-passos { display: grid; margin-bottom: 10px; counter-reset: passo; }
+.ub-passos li { position: relative; padding: 12px 0 12px 40px; border-top: 1px solid var(--linha); color: var(--texto-2); counter-increment: passo; }
+.ub-passos li::before { content: counter(passo); position: absolute; left: 0; top: 10px; display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--rosa-tinta); border-radius: 50%; font: 600 0.8125rem/1 var(--sans); color: var(--rosa-tinta); }
+
+
+
+.uf-fim { display: grid; align-content: center; min-height: calc(100svh - 240px); padding: clamp(56px, 9vw, 120px) 0; }
+.uf-fim-grade { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.uf-fecho { margin-top: 8px; font: 500 clamp(1.375rem, 2.2vw, 1.75rem)/1.2 var(--serifa); color: var(--tinta); }
+
+
+.uc[hidden], .uc [hidden], .ub-presente-acao [data-cta][hidden] { display: none !important; }
+.uc { display: grid; gap: 16px; margin: 4px 0 2px; scroll-margin-top: 24px; }
+.uc-form { display: grid; gap: 16px; }
+.uc-titulo { font: 500 clamp(1.5rem, 2.4vw, 1.875rem)/1.1 var(--serifa); color: var(--tinta); letter-spacing: -0.01em; text-wrap: balance; }
+.uc-apoio { margin-top: -6px; color: var(--texto-2); font-size: 0.9375rem; line-height: 1.5; text-wrap: pretty; }
+.uc-campo { display: grid; gap: 6px; }
+.uc-campo label, .uc-horarios legend { font: 600 0.8125rem/1.3 var(--sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--tinta); }
+.uc-campo input, .uc-campo select {
+  width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--linha-forte); border-radius: 2px;
+  background: rgba(255, 252, 245, 0.9); color: var(--texto); font: 400 1.0625rem/1.3 var(--sans);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.uc-campo select { appearance: none; -webkit-appearance: none; padding-right: 44px; background-image: linear-gradient(45deg, transparent 50%, var(--tinta) 50%), linear-gradient(135deg, var(--tinta) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+.uc-campo input::placeholder { color: rgba(90, 64, 41, 0.55); }
+.uc-campo input:focus, .uc-campo select:focus { outline: none; border-color: var(--tinta); box-shadow: 0 0 0 3px rgba(88, 55, 26, 0.18); }
+.uc-campo [aria-invalid="true"] { border-color: var(--rosa-tinta); box-shadow: 0 0 0 1px var(--rosa-tinta); }
+.uc-erro { color: var(--rosa-tinta); font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+.uc-horarios { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.uc-horarios legend { padding: 0; margin-bottom: 8px; }
+.uc-carregando { color: var(--texto-2); font-size: 0.9375rem; }
+
+.uc-opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+.uc-opcoes:empty { display: none; }
+.uc-opcao { position: relative; display: block; cursor: pointer; }
+.uc-opcao input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.uc-opcao span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px; border: 1px solid var(--linha-forte); border-radius: 2px; background: rgba(255, 252, 245, 0.9); color: var(--texto); font: 600 0.9375rem/1.25 var(--sans); text-align: center; transition: background-color 0.2s, border-color 0.2s, color 0.2s; }
+@media (hover: hover) { .uc-opcao:hover span { border-color: var(--tinta); } }
+.uc-opcao input:checked + span { background: var(--rosa); border-color: var(--rosa-escuro); color: var(--texto); box-shadow: 0 8px 18px -12px rgba(160, 40, 90, 0.7); }
+.uc-opcao input:focus-visible + span { outline: 2px solid var(--tinta); outline-offset: 2px; }
+.uc-invalido .uc-opcao span { border-color: var(--rosa-tinta); }
+.uc-aviso { padding: 12px 14px; border-left: 3px solid var(--rosa-tinta); background: rgba(235, 111, 161, 0.14); color: var(--texto); font-size: 0.9375rem; line-height: 1.45; }
+.uc-aviso:empty { display: none; }
+.uc-enviar { width: 100%; }
+.uc-enviar:disabled { opacity: 0.6; cursor: progress; transform: none; }
+.uc-ok, .uc-time { display: grid; gap: 14px; padding: 18px 18px 18px 20px; border-left: 3px solid #5DA36E; background: rgba(93, 163, 110, 0.12); color: var(--texto); font: 500 clamp(1.0625rem, 1.4vw, 1.125rem)/1.5 var(--sans); }
+
+.uc-ok:focus, .uc-time:focus { outline: none; }
+.uc-ok:focus-visible, .uc-time:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; }
+.uc-time { border-left-color: var(--rosa-tinta); background: rgba(235, 111, 161, 0.1); }
+.uc-time .botao { width: 100%; }
+
+.up-video-tela video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+</style>
+</head>
+<body>
+<div class="pagina js" id="tvc-upsell">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a><header class="confirmacao">
+  <div class="moldura confirmacao-grade">
+    <p class="confirmacao-ok"><span class="confirmacao-check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span><span data-se="b semana | fim semana"><strong>Compra confirmada.</strong> O acesso à Formação Social Media chega no seu e-mail.</span></p>
+    <p class="confirmacao-passo" data-se="hoje | b">Último passo: <strong>não feche esta página</strong></p>
+    
+  </div>
+</header><main id="conteudo">
+
+  
+  
+
+  
+  
+
+  
+  
+
+  
+  
+  
+
+  
+  
+
+  
+  
+  <section class="ub-heroi up-heroi com-papel" data-oferta="b" aria-labelledby="ub-titulo">
+    <div class="moldura up-heroi-grade">
+      <div class="up-heroi-texto entra visivel">
+        <h1 id="ub-titulo" class="up-titulo ub-titulo">Só mais um presente by Vinci <span>(diretamente da Tay pra você).</span></h1>
+        <p class="up-apoio ub-heroi-apoio">Assista o vídeo abaixo para ter acesso a 200% do cashback sobre o valor pago da formação de social media nos nossos programas de consultoria e agência.</p>
+      </div>
+      <figure class="up-video ub-quadro entra visivel">
+        <button class="up-video-tela" type="button" data-video-tela="" aria-label="Assistir ao vídeo da Tay sobre a Vinci e o presente de quem acabou de entrar">
+          <img src="video/tay-essa-e-a-vinci.webp" width="1200" height="1618" alt="" >
+          <span class="up-video-play" aria-hidden="true"><span></span></span>
+        </button>
+      </figure>
+      <div class="up-acao entra revela visivel">
+        <a class="botao botao-grande" href="https://meetings.hubspot.com/vincisociety/negocios-creators?utm_source=tvc-upsell2&amp;utm_medium=pos-compra&amp;utm_campaign=the-vinci-code-1126" target="_blank" rel="noopener" data-cta="heroi">Sim, quero escolher meu horário</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="ub-marca up-porque revela" data-oferta="b" aria-labelledby="ub-marca-titulo">
+    <div class="moldura up-porque-grade entra visivel">
+      <h2 id="ub-marca-titulo" class="titulo">Marca é receita.</h2>
+      <div class="up-porque-texto">
+        <p>O mercado trata marca como se ela só desse resultado lá na frente, e de um jeito que ninguém consegue medir. Foi por isso que a Tay construiu a Vinci: marca dá resultado no curto, no médio e no longo prazo.</p>
+        <p>Quando a marca é bem construída, a receita não acaba quando a verba do anúncio acaba. É o que a Tay chama de receita perpétua. E o caminho é o Social-Led Growth: fazer das redes um canal que gera desejo, demanda e receita ao mesmo tempo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ub-formas revela" data-oferta="b" aria-labelledby="ub-formas-titulo">
+    <div class="moldura">
+      <div class="sec-cabeca entra visivel">
+        <h2 id="ub-formas-titulo" class="titulo">Três formas de trabalhar com a Vinci, porque cada negócio está num momento.</h2>
+        <p class="ub-apoio">A gente te ensina. Se você quiser, a gente faz com você, ou faz para você.</p>
+      </div>
+      <ol class="ub-cartoes">
+        <li class="ub-cartao entra visivel">
+          <p class="ub-cartao-rotulo">Educação</p>
+          <h3>A gente te ensina.</h3>
+          <p>Para a empresa em que o fundador ainda faz tudo e precisa aprender o que existe de melhor em marca, marketing e receita, para fazer acontecer por ele mesmo.</p>
+        </li>
+        <li class="ub-cartao entra visivel">
+          <p class="ub-cartao-rotulo">Consultoria</p>
+          <h3>A gente faz com você.</h3>
+          <p>Para a empresa que já tem um time de marketing, mesmo pequeno. A Vinci senta com o seu time, faz o diagnóstico e constrói junto a estratégia, a identidade e os canais. Quem executa é o seu time, agora com método.</p>
+        </li>
+        <li class="ub-cartao entra visivel">
+          <p class="ub-cartao-rotulo">Agência</p>
+          <h3>A gente faz para você.</h3>
+          <p>Para a empresa grande, que quer usar a linguagem social first para construir marca e gerar receita ao mesmo tempo, com um time da Vinci dentro da operação.</p>
+        </li>
+      </ol>
+      <p class="ub-fecho entra visivel">Qual dessas é a sua empresa hoje? A resposta não cabe numa página. Ela sai de uma conversa com o time da Vinci, olhando para a sua empresa de verdade.</p>
+    </div>
+  </section>
+
+  <section class="ub-presente up-oferta revela" id="presente" data-oferta="b" aria-labelledby="ub-presente-titulo">
+    <div class="moldura">
+      <div class="up-oferta-cartao entra visivel">
+        <div class="up-oferta-inclui">
+          <h2 id="ub-presente-titulo" class="up-oferta-titulo">O que você pagou na Formação Social Media vale o dobro.</h2>
+          <p class="ub-presente-texto">Quem comprou a Formação Social Media recebe 200% de cashback: o valor pago no curso volta em dobro, como crédito para contratar o Negócios Creators ou o Vinci Lab. O cashback é crédito na contratação, não dinheiro de volta.</p>
+          <p class="ub-rotulo-claro">A regra</p>
+          <dl class="ub-regra">
+            <div><dt>Sobre qual valor</dt><dd>O dobro do valor pago na Formação Social Media.</dd></div>
+            <div><dt>Onde vale</dt><dd>Só no Negócios Creators e no Vinci Lab.</dd></div>
+            <div><dt>Se o curso veio no ingresso do Evento Presencial da Vinci</dt><dd>Não há cashback. A conversa com o time continua de pé.</dd></div>
+          </dl>
+        </div>
+        <div class="up-oferta-preco ub-presente-acao">
+          <p class="up-oferta-rotulo">Como funciona</p>
+          <ol class="ub-passos">
+            <li>Você escolhe um horário.</li>
+            <li>Conversa com um especialista do time da Vinci sobre o momento do seu negócio.</li>
+            <li>Se fizer sentido, o crédito entra na contratação. Se não fizer, você sai sabendo onde está e qual é o próximo passo.</li>
+          </ol>
+          <a class="botao botao-grande" href="https://meetings.hubspot.com/vincisociety/negocios-creators?utm_source=tvc-upsell2&amp;utm_medium=pos-compra&amp;utm_campaign=the-vinci-code-1126" target="_blank" rel="noopener" data-cta="presente">Sim, quero escolher meu horário</a>
+          
+          
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ub-faq up-faq revela" data-oferta="b" aria-labelledby="ub-faq-titulo">
+    <div class="moldura up-faq-corpo">
+      <h2 id="ub-faq-titulo" class="titulo entra visivel">Antes de decidir</h2>
+      <div class="up-faq-lista">
+        <details><summary>O que é o cashback de 200%?</summary><p>É crédito: o valor que você pagou na Formação Social Media volta em dobro, para usar na contratação do Negócios Creators ou do Vinci Lab. Não é dinheiro de volta.</p></details>
+        <details><summary>Em quais programas o crédito vale?</summary><p>Só no Negócios Creators e no Vinci Lab.</p></details>
+        <details><summary>Preciso contratar alguma coisa agora?</summary><p>Não. Agora você só escolhe um horário. A conversa serve para entender o momento da sua empresa e ver se algum programa da Vinci faz sentido para ela.</p></details>
+        <details><summary>Com quem eu vou conversar?</summary><p>Com um especialista do time da Vinci.</p></details>
+        
+        <details><summary>E se eu recusar agora?</summary><p>Sua compra da Formação Social Media segue confirmada, e o acesso chega no seu e-mail do mesmo jeito.</p></details>
+      </div>
+    </div>
+  </section>
+
+  
+  
+</main><footer class="rodape-site revela">
+  <div class="moldura rodape-site-grade">
+    <img class="rodape-site-marca" src="img/marca/vinci-society.svg" width="538" height="179" alt="Vinci Society">
+    
+    <p class="rodape-site-legal" data-se="b | fim">A Formação Social Media é um programa da Vinci Society. © 2026 Vinci Society.</p>
+  </div>
+</footer>
+</div>
+<script>
+(function () {
+  // Vídeo: troca a capa pelo player ao clicar
+  document.querySelectorAll('[data-video-tela]').forEach(function (tela) {
+    tela.addEventListener('click', function () {
+      var capa = tela.querySelector('img')
+      var v = document.createElement('video')
+      v.src = 'video/tay-essa-e-a-vinci.mp4'
+      v.poster = capa ? capa.getAttribute('src') : ''
+      v.controls = true; v.autoplay = true; v.playsInline = true
+      v.setAttribute('playsinline', '')
+      var box = document.createElement('div')
+      box.className = tela.className
+      box.appendChild(v)
+      tela.parentNode.replaceChild(box, tela)
+      v.play().catch(function () {})
+    })
+  })
+  // FAQ: só um aberto por vez
+  var itens = document.querySelectorAll('.up-faq-lista details')
+  itens.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) itens.forEach(function (o) { if (o !== d) o.open = false })
+    })
+  })
+})()
+</script>
+</body>
+</html>
