@@ -49,17 +49,24 @@ h1,h2,h3,p{margin:0}
 /* ---------- 1 hero ---------- */
 .hero{position:relative;height:calc(100svh - 34px);min-height:620px;background:var(--night);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
 .hero .sky{position:absolute;inset:-6% 0 0 0;will-change:transform}
-.hero .sky svg{width:100%;height:100%;display:block}
+.hero .sky video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1.4s ease,transform 7.5s linear}
+.hero .sky video.on{opacity:1;transform:scale(1)}
+.hero #grainc{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;opacity:.36;pointer-events:none}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,9,.35) 0%,rgba(10,10,9,0) 28%,rgba(10,10,9,.15) 55%,rgba(10,10,9,.78) 100%),radial-gradient(60% 50% at 20% 80%,rgba(10,10,9,.35),transparent 70%)}
+.seg{position:absolute;z-index:2;top:126px;right:var(--pad);display:flex;align-items:center;gap:10px;font-size:13px;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums}
+.seg b{font-weight:400;color:#fff;min-width:96px}
+.seg .dash{display:flex;gap:4px}.seg .dash i{width:18px;height:2px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.seg .dash i:after{content:"";position:absolute;inset:0;background:var(--y);transform:scaleX(var(--p,0));transform-origin:left}
 .hero .in{position:relative;z-index:2;display:grid;grid-template-columns:1.2fr 1fr;align-items:end;gap:40px;padding-bottom:36px}
 .hero h1{font-weight:300;font-size:clamp(44px,5.6vw,84px);line-height:1.02;letter-spacing:-.035em}
 .hero .side{justify-self:end;max-width:380px;display:flex;flex-direction:column;gap:18px}
 .hero .side p{font-size:15px;line-height:1.5;color:rgba(255,255,255,.82)}
 .hero .side .btns{display:flex;gap:10px;flex-wrap:wrap}
-.logos{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);margin:0 var(--pad);overflow:hidden;height:96px;display:flex;align-items:center;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.logos .row{display:flex;gap:84px;white-space:nowrap;animation:mq 42s linear infinite;padding-left:20px}
-.logos span{font-size:24px;font-weight:500;letter-spacing:-.03em;color:rgba(255,255,255,.88)}
-.logos span.l{font-weight:300;font-style:italic}
-@keyframes mq{to{transform:translateX(-50%)}}
+.logos{position:relative;z-index:2;border-top:1px solid rgba(255,255,255,.2);margin:0 var(--pad);height:96px;display:flex;align-items:center}
+.logos .row{display:flex;align-items:center;justify-content:space-between;gap:40px;width:100%;flex-wrap:wrap;row-gap:18px}
+.logos img{display:block;height:var(--h,28px);width:auto;opacity:.9;transition:opacity .3s}.logos img:hover{opacity:1}
+
+
 .hero .rv{opacity:0;transform:translateY(26px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
 .hero.go .rv{opacity:1;transform:none}
 .hero.go .rv.d1{transition-delay:.15s}.hero.go .rv.d2{transition-delay:.3s}
@@ -206,7 +213,7 @@ footer .big{position:relative;z-index:1;font-size:clamp(120px,25vw,380px);font-w
  .term{display:none}
  #nav .lang{display:none}
  #bar{font-size:11.5px}
- .logos span{font-size:19px}.logos .row{gap:56px}
+ .logos{height:auto;padding:22px 0 26px}.logos .row{justify-content:flex-start;gap:28px 34px}.logos img{height:calc(var(--h,28px)*.78)}
 }
 @media (prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important;transition:none!important}
@@ -247,25 +254,8 @@ footer .big{position:relative;z-index:1;font-size:clamp(120px,25vw,380px);font-w
 
 <!-- 1 HERO -->
 <section class="hero" data-nav="dark" id="hero">
-  <div class="sky" id="sky" aria-hidden="true">
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-      <defs>
-        <radialGradient id="glow" cx="20%" cy="26%" r="40%"><stop offset="0" stop-color="#f4d31f" stop-opacity=".38"/><stop offset=".35" stop-color="#f4d31f" stop-opacity=".08"/><stop offset="1" stop-color="#0f0f0e" stop-opacity="0"/></radialGradient>
-        <linearGradient id="earth" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2a27"/><stop offset=".25" stop-color="#151514"/><stop offset="1" stop-color="#0b0b0a"/></linearGradient>
-        <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4d31f" stop-opacity="0"/><stop offset=".45" stop-color="#f4d31f" stop-opacity=".9"/><stop offset="1" stop-color="#f4d31f" stop-opacity=".1"/></linearGradient>
-        <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
-      </defs>
-      <rect width="1440" height="900" fill="#0d0d0c"/>
-      <rect width="1440" height="900" fill="url(#glow)"/>
-      <g fill="#fff" opacity=".5"><circle cx="980" cy="90" r="1"/><circle cx="1210" cy="160" r=".8"/><circle cx="760" cy="60" r=".7"/><circle cx="1330" cy="70" r="1.1"/><circle cx="1100" cy="250" r=".6"/><circle cx="640" cy="180" r=".6"/><circle cx="880" cy="300" r=".8"/><circle cx="1380" cy="300" r=".7"/></g>
-      <use href="#ring" x="150" y="90" width="300" height="300"/>
-      <circle cx="300" cy="240" r="40" fill="#fff6c4" opacity=".55" filter="url(#soft)"/>
-      <ellipse cx="1180" cy="1640" rx="1500" ry="1080" fill="url(#earth)"/>
-      <ellipse cx="1180" cy="1640" rx="1500" ry="1080" fill="none" stroke="url(#rim)" stroke-width="3" filter="url(#soft)"/>
-      <ellipse cx="1180" cy="1640" rx="1500" ry="1080" fill="none" stroke="#f4d31f" stroke-opacity=".5" stroke-width="1"/>
-      <rect width="1440" height="900" filter="url(#noise)" opacity=".07"/>
-    </svg>
-  </div>
+  <div class="sky" id="sky" aria-hidden="true"><div id="vids"></div><canvas id="grainc"></canvas><div class="shade"></div></div>
+  <div class="seg" id="seg" aria-live="polite"><span id="segn">01</span><b id="segt">Finanças</b><span class="dash" id="segd"></span></div>
   <div class="in wrap">
     <h1 class="rv">Engenharia de receita<br>nativa de IA</h1>
     <div class="side">
@@ -273,8 +263,8 @@ footer .big{position:relative;z-index:1;font-size:clamp(120px,25vw,380px);font-w
       <div class="btns rv d2"><a class="pill w" href="#contato">Entre em contato</a><a class="pill o" href="#plataforma">Explore a plataforma</a></div>
     </div>
   </div>
-  <div class="logos" aria-label="Fontes e canais conectados">
-    <div class="row" id="logos"></div>
+  <div class="logos" aria-label="Clientes">
+    <div class="row" id="logos"><img src="logos/even3.png" alt="Even3" style="--h:30px"><img src="logos/eats.png" alt="Eats for you" style="--h:42px"><img src="logos/lemon.png" alt="Lemon" style="--h:25px"><img src="logos/praso.png" alt="Praso" style="--h:29px"></div>
   </div>
 </section>
 
@@ -387,7 +377,7 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const NS='http://www.w3.org/2000/svg';
 
 /* ---------- dados ---------- */
-const LOGOS=['Google Maps','LinkedIn','WhatsApp','E-mail','Ligação','Diretórios','Web','CRM agêntico','Cosmo','Ion Agent'];
+
 const LAYERS=[
  ['Dados de mercado','O Cosmo reúne empresas do Brasil a partir do Google Maps, de diretórios e da web, com enriquecimento em cascata. É a base sobre a qual todo o resto trabalha.'],
  ['Sinais de compra','Os dados viram critério: quais contas abordar, em que momento e por quê. Cada conta ganha uma prioridade.'],
@@ -414,8 +404,24 @@ const PH=[
 ];
 
 /* ---------- hero ---------- */
-$('#logos').innerHTML=[...LOGOS,...LOGOS].map((l,i)=>`<span class="${i%3===1?'l':''}">${l}</span>`).join('');
+
 requestAnimationFrame(()=>$('#hero').classList.add('go'));
+const VID=[['financas','Finanças'],['energia','Energia'],['sao-paulo','São Paulo'],['distribuidora','Distribuidora'],['escritorio','Escritório'],['nova-york','Nova York']];
+const vbox=$('#vids');vbox.innerHTML=VID.map(([f],i)=>`<video muted playsinline preload="${i<2?'auto':'metadata'}" poster="videos/${f}.jpg" src="videos/${f}.mp4"></video>`).join('');
+$('#segd').innerHTML=VID.map(()=>'<i></i>').join('');
+const vids=$$('#vids video'),dashes=$$('#segd i');let vi=-1,vStart=0;const VD=5600;
+function showVid(i){vi=i;vids.forEach((v,k)=>{if(k===i){v.currentTime=0;v.play().catch(()=>{});v.classList.add('on')}else{v.classList.remove('on');setTimeout(()=>{if(k!==vi)v.pause()},1500)}});
+ $('#segn').textContent=String(i+1).padStart(2,'0');$('#segt').textContent=VID[i][1];
+ dashes.forEach((d,k)=>d.style.setProperty('--p',k<i?1:0));
+ const nx=vids[(i+1)%vids.length];if(nx.preload!=='auto'){nx.preload='auto';nx.load()}vStart=performance.now()}
+showVid(0);
+window.heroTick=now=>{const e=now-vStart;if(dashes[vi])dashes[vi].style.setProperty('--p',Math.min(1,e/VD));if(e>VD)showVid((vi+1)%vids.length)};
+/* ruido unico sobre todos os videos */
+const nc=$("#grainc"),nctx=nc.getContext('2d');let nImg,nLast=0;
+function nSize(){nc.width=Math.ceil(innerWidth/2);nc.height=Math.ceil(innerHeight/2);nImg=nctx.createImageData(nc.width,nc.height)}
+nSize();addEventListener('resize',nSize);
+window.noiseTick=now=>{if(now-nLast<80)return;nLast=now;const d=nImg.data,n=d.length;for(let i=0;i<n;i+=4){const v=Math.random()*255|0;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}nctx.putImageData(nImg,0,0)};
+if(RM)window.noiseTick(1e9);
 
 /* ---------- 2 camadas isométricas ---------- */
 const C3=.866,S=108;
@@ -529,7 +535,7 @@ function frame(now){
   nav.classList.toggle('stuck',y>34);
   let mode='dark';for(const s of navSecs){const r=s.getBoundingClientRect();if(r.top<=40&&r.bottom>40){mode=s.dataset.nav;break}}
   nav.classList.toggle('light',mode==='light');nav.classList.toggle('darkbg',mode==='dark'&&y>vh*.6);
-  if(!RM){sky.style.transform=`translateY(${y*.25}px) scale(${1+y/vh*.06})`;}
+  if(!RM){sky.style.transform=`translateY(${y*.25}px)`;if(y<vh*1.2){window.heroTick(now);window.noiseTick(now)}}
   // camadas
   const r=aos.getBoundingClientRect(),span=aos.offsetHeight-vh;
   const q=Math.min(1,Math.max(0,-r.top/span));
